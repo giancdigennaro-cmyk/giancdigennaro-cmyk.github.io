@@ -148,7 +148,7 @@ em{font-weight:inherit}
 .view-head:after{content:'';position:absolute;z-index:-1;width:520px;height:520px;right:-200px;top:-300px;border:1px solid rgba(194,167,127,.2);border-radius:50%;box-shadow:0 0 0 70px rgba(194,167,127,.03),0 0 0 150px rgba(194,167,127,.02);pointer-events:none}
 .view-head .shell{display:grid;grid-template-columns:1.35fr 1fr;gap:28px 80px;align-items:end}
 .view-head .kicker{display:flex;align-items:center;gap:16px;color:var(--gold)}
-.view-head .kicker:before{content:'';width:36px;height:1px;background:var(--gold)}
+.view-head .kicker:before{content:attr(data-number);flex:none;padding-right:58px;background:linear-gradient(var(--gold),var(--gold)) 100% 50%/42px 1px no-repeat;font:italic 19px/1.4 var(--serif);letter-spacing:.04em;text-transform:none}
 .view-head h2{margin-top:22px;font-size:clamp(33px,4.52vw,59px);line-height:1.1;letter-spacing:-.022em}
 .view-head .intro{padding-left:28px;border-left:1px solid rgba(194,167,127,.4);font-size:14px;line-height:1.85;color:#c3ccc7}
 
@@ -249,6 +249,20 @@ em{font-weight:inherit}
 .pager b{font:clamp(18px,2.26vw,28px)/1.25 var(--serif);letter-spacing:-.02em}
 .pager [data-dir=next]{margin-left:auto;text-align:right}
 
+/* ---------- Dettagli da rivista ---------- */
+/* doppio filetto sotto la testata */
+.topbar:after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:rgba(194,167,127,.5);pointer-events:none}
+/* cornice sottile, come una copertina */
+.hero-inner:before{content:'';position:absolute;inset:22px;border:1px solid rgba(194,167,127,.2);pointer-events:none}
+/* capolettera, filetto tra le colonne e segno di fine articolo */
+.essay{column-rule:1px solid rgba(128,100,60,.2);font-variant-numeric:oldstyle-nums}
+.essay>p:nth-child(2):first-letter,.essay>.paragraphs:first-child>p:nth-child(2):first-letter{float:left;margin:-2px 13px 0 0;font:92px/74px var(--serif);color:var(--gold-dark)}
+.essay:not(.compact)>p:last-child:after,.essay>.paragraphs:last-child>p:last-child:after{content:'';display:inline-block;width:7px;height:7px;margin-left:10px;background:var(--gold);transform:rotate(45deg) translateY(-1px)}
+@media(min-width:851px){.essay:not(.single)>p:not(:first-child),.essay .paragraphs:not(:first-child)>p,.essay .paragraphs:first-child>p:not(:first-child){text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+.intact{hyphens:manual;-webkit-hyphens:manual}
+/* citazione tra due filetti */
+.quote .shell:after{content:'';display:block;width:1px;height:56px;margin:36px auto 0;background:var(--gold)}
+
 /* ---------- Tablet e telefono ---------- */
 @media(max-width:1080px){
   .menu-toggle{display:block}
@@ -283,6 +297,9 @@ em{font-weight:inherit}
   .brand small{font-size:8px;letter-spacing:.1em}
   .lang,.menu-toggle{padding:11px 10px;letter-spacing:.08em}
   .nav{padding-left:18px;padding-right:18px}
+  .hero-inner:before{inset:9px}
+  .view-head .kicker{gap:12px}
+  .view-head .kicker:before{padding-right:38px;background-size:26px 1px}
   .hero h1{font-size:clamp(30px,9.22vw,40px)}
   .btn{width:100%}
   .columns.two{grid-template-columns:1fr}
@@ -779,7 +796,8 @@ function setLanguage(next){
   try{localStorage.setItem('language',next);}catch(e){}
   document.documentElement.lang=next;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const text=translations[next][el.dataset.i18n];
+    // i nomi propri non vanno a capo con il trattino
+    const text=translations[next][el.dataset.i18n]?.replace(/UniNEUROMED|Neuromed/g,'<span class="intact">$&</span>');
     if(text!==undefined)el.innerHTML='paragraphs' in el.dataset?toParagraphs(text):text;
   });
   const toggle=$('languageToggle');
@@ -807,7 +825,11 @@ function updateLabels(){
     const text=translations[language];
     a.innerHTML=a.dataset.dir==='prev'?`<small>${text.previous}</small><b>← ${name}</b>`:`<small>${text.next}</small><b>${name} →</b>`;
   });
-  menuLinks.forEach(a=>document.querySelector(`${a.hash} .view-head`).dataset.initial=a.textContent.trim()[0]);
+  menuLinks.forEach((a,i)=>{
+    const head=document.querySelector(`${a.hash} .view-head`);
+    head.dataset.initial=a.textContent.trim()[0];
+    head.querySelector('.kicker').dataset.number=['I','II','III','IV','V','VI','VII'][i]||i+1;
+  });
 }
 function closeMenu(){$('menu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');}
 function showView(moveFocus){
