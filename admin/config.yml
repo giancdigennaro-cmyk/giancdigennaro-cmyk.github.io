@@ -4,7 +4,36 @@ backend:
   branch: main
 
 site_url: https://giancdigennaro-cmyk.github.io
+
 media_folder: "materiali"
 public_folder: "/materiali"
 
-collections: []
+collections:
+  - name: contenuti
+    label: "Testi del sito"
+    files:
+      - name: testi
+        label: "Introduzione e biografia"
+        file: "site-texts.json"
+        fields:
+          - label: "Italiano"
+            name: it
+            widget: object
+            fields:
+              - label: "Introduzione"
+                name: hero_lead
+                widget: text
+              - label: "Biografia"
+                name: profile_copy
+                widget: text
+
+          - label: "English"
+            name: en
+            widget: object
+            fields:
+              - label: "Introduction"
+                name: hero_lead
+                widget: text
+              - label: "Biography"
+                name: profile_copy
+                widget: text
