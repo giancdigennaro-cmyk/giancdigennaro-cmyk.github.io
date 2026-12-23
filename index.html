@@ -200,7 +200,7 @@ let language='it';function setLanguage(next){language=next;document.documentElem
 fetch('content/site-texts.json').then(r=>r.ok?r.json():null).then(data=>{if(!data)return;for(const lang of ['it','en']){if(data[lang])Object.assign(translations[lang],data[lang]);}setLanguage(language);}).catch(()=>{});fetch('didattica.json')
 .then(r=>r.json())
 .then(data=>{
-const box=document.getElementById('didattica-materiali');
+const box=document.querySelectorAll('#didattica-materiali')[1];
 if(!box||!data.materiali)return;
 box.innerHTML=data.materiali.map(m=>`
 <a class="teaching-card" href="${m.file}" target="_blank">
