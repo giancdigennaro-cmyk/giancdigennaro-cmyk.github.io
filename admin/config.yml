@@ -61,3 +61,27 @@ collections:
               - label: "File PDF o presentazione"
                 name: file
                 widget: file
+
+  - name: gallery
+    label: "Gallery"
+    files:
+      - name: foto
+        label: "Foto della Gallery"
+        file: "gallery.json"
+        fields:
+          - label: "Foto"
+            label_singular: "foto"
+            name: foto
+            widget: list
+            fields:
+              - label: "Immagine"
+                name: immagine
+                widget: image
+              - label: "Didascalia"
+                name: didascalia
+                widget: string
+                required: false
+              - label: "Didascalia in inglese"
+                name: didascalia_en
+                widget: string
+                required: false

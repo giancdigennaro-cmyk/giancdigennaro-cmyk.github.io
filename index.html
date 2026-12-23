@@ -232,6 +232,28 @@ em{font-weight:inherit}
 .resource-note h4{font-size:21px;line-height:1.3}
 .resource-note p{font-size:14px;color:var(--muted)}
 
+/* Gallery */
+.photos{columns:3;column-gap:28px}
+.photo-card{display:block;width:100%;margin:0 0 34px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;break-inside:avoid}
+.photo-card span{display:block;overflow:hidden;background:var(--sand)}
+.photo-card img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo-card:hover img{transform:scale(1.035)}
+.photo-card small{display:block;margin-top:13px;font:italic 15px/1.5 var(--serif);color:#46545a}
+.photos-empty{padding:52px 0;border-top:1px solid #cbbfa9;border-bottom:1px solid #cbbfa9;text-align:center;font:italic 21px/1.5 var(--serif);color:#6f5733}
+.photos:not(:empty)+.photos-empty{display:none}
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(15,26,30,.97);color:var(--cream)}
+.lightbox::backdrop{background:transparent}
+.lightbox figure{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:64px 84px 40px}
+.lightbox img{min-height:0;max-width:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.lightbox figcaption{flex:none;font:italic 17px/1.5 var(--serif);color:#d8cdb8;text-align:center}
+.lightbox figcaption:empty{display:none}
+.lightbox button{position:absolute;width:48px;height:48px;border:1px solid rgba(194,167,127,.45);background:rgba(15,26,30,.6);color:var(--gold);font:18px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.lightbox button:hover{background:var(--gold);color:var(--navy)}
+.lightbox-close{top:20px;right:20px}
+.lightbox-prev{left:20px;top:calc(50% - 24px)}
+.lightbox-next{right:20px;top:calc(50% - 24px)}
+.lightbox button[hidden]{display:none}
+
 /* Contatti */
 .contact-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px 48px;align-items:baseline;padding:34px 0;border-top:1px solid #cbbfa9}
 .contact-row:last-child{border-bottom:1px solid #cbbfa9}
@@ -264,7 +286,7 @@ em{font-weight:inherit}
 .quote .shell:after{content:'';display:block;width:1px;height:56px;margin:36px auto 0;background:var(--gold)}
 
 /* ---------- Tablet e telefono ---------- */
-@media(max-width:1080px){
+@media(max-width:1140px){
   .menu-toggle{display:block}
   .bar-actions{display:flex;gap:10px}
   .js .nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - var(--header));overflow-y:auto;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(23,38,43,.16);padding:8px 24px 18px}
@@ -273,7 +295,8 @@ em{font-weight:inherit}
   .nav a:last-child{border-bottom:0}
   .nav a:after{display:none}
 }
-@media(min-width:1081px){.bar-actions{order:3}.nav{margin-left:auto}}
+@media(min-width:1141px){.bar-actions{order:3}.nav{margin-left:auto}}
+@media(min-width:1141px) and (max-width:1260px){.nav{gap:19px}}
 @media(max-width:850px){
   .shell{width:min(100% - 48px,1180px)}
   .hero-inner{grid-template-columns:1fr;gap:44px;padding:48px 0 52px}
@@ -285,6 +308,7 @@ em{font-weight:inherit}
   .block{padding:60px 0}
   .quote{padding:72px 0}
   .essay{columns:auto}
+  .photos{columns:2;column-gap:20px}
   .columns.three{grid-template-columns:1fr}
   .pub{grid-template-columns:68px minmax(0,1fr);gap:12px 20px}
   .pub-side{grid-column:2;gap:6px;padding-top:4px}
@@ -303,6 +327,9 @@ em{font-weight:inherit}
   .hero h1{font-size:clamp(30px,9.22vw,40px)}
   .btn{width:100%}
   .columns.two{grid-template-columns:1fr}
+  .photos{columns:1}
+  .lightbox figure{padding:84px 16px 92px}
+  .lightbox-prev,.lightbox-next{top:auto;bottom:22px}
   .columns{gap:36px}
   .pub{grid-template-columns:1fr;padding:24px 0}
   .pub-side{grid-column:1}
@@ -330,6 +357,7 @@ em{font-weight:inherit}
 <a data-i18n="nav_publications" href="#publications">Pubblicazioni</a>
 <a data-i18n="nav_teaching" href="#didattica">Didattica</a>
 <a data-i18n="nav_perspectives" href="#perspectives">Prospettive</a>
+<a data-i18n="nav_gallery" href="#gallery">Gallery</a>
 <a data-i18n="nav_contact" href="#contact">Contatti</a>
 </nav>
 </div></header>
@@ -477,6 +505,16 @@ em{font-weight:inherit}
 <div class="quote"><div class="shell"><blockquote data-i18n="quote">«L’epilessia non coincide con le crisi. È anche un’esperienza che tocca <span>identità, relazioni e possibilità.</span>»</blockquote><div class="kicker attribution" data-i18n="quote_note">Una prospettiva che orienta il lavoro clinico e scientifico</div></div></div>
 </section>
 
+<!-- ==================== GALLERY ==================== -->
+<section class="view" id="gallery">
+<div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="gallery_kicker">Gallery</div><h2 class="view-title" tabindex="-1" data-i18n="gallery_title">Immagini<br>e momenti.</h2></div></div></div>
+<div class="block"><div class="shell">
+<!-- Le foto arrivano da gallery.json e si modificano dal CMS -->
+<div class="photos" id="gallery-photos"></div>
+<p class="photos-empty" id="gallery-empty" data-i18n="gallery_empty">Le immagini saranno pubblicate prossimamente.</p>
+</div></div>
+</section>
+
 <!-- ==================== CONTATTI ==================== -->
 <section class="view" id="contact">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="nav_contact">Contatti</div><h2 class="view-title" tabindex="-1">Giancarlo Di Gennaro</h2></div><p class="intro"><span data-i18n="footer_role">Neurologo · Epilettologo · Docente universitario</span><br>IRCCS NEUROMED · UniNEUROMED</p></div></div>
@@ -492,6 +530,14 @@ em{font-weight:inherit}
 </section>
 
 </main>
+
+<!-- Foto ingrandita -->
+<dialog class="lightbox" id="lightbox">
+<figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+<button type="button" class="lightbox-close" id="lightboxClose">✕</button>
+<button type="button" class="lightbox-prev" id="lightboxPrev">←</button>
+<button type="button" class="lightbox-next" id="lightboxNext">→</button>
+</dialog>
 
 <script>
 /* ---------- Testi del sito in italiano (it) e inglese (en) ----------
@@ -630,6 +676,14 @@ const translations={
     materials_text: "Una raccolta di dispense, presentazioni e letture di approfondimento a supporto degli insegnamenti. Materiali pensati per accompagnare lo studio individuale e favorire una comprensione critica degli argomenti trattati.",
     material_open: "Apri il documento ↗",
     menu: "Menu",
+    nav_gallery: "Gallery",
+    gallery_kicker: "Gallery",
+    gallery_title: "Immagini<br>e momenti.",
+    gallery_empty: "Le immagini saranno pubblicate prossimamente.",
+    photo_close: "Chiudi",
+    photo_previous: "Foto precedente",
+    photo_next: "Foto successiva",
+    photo_open: "Ingrandisci la foto",
     previous: "Sezione precedente",
     next: "Sezione successiva",
     scopus_link: "ID autore Scopus ↗",
@@ -772,6 +826,14 @@ const translations={
     materials_text: "A collection of lecture notes, presentations and further reading that supports the courses. The materials are designed to accompany individual study and encourage a critical understanding of the topics covered.",
     material_open: "Open document ↗",
     menu: "Menu",
+    nav_gallery: "Gallery",
+    gallery_kicker: "Gallery",
+    gallery_title: "Images<br>and moments.",
+    gallery_empty: "Images will be published soon.",
+    photo_close: "Close",
+    photo_previous: "Previous photo",
+    photo_next: "Next photo",
+    photo_open: "Enlarge photo",
     previous: "Previous section",
     next: "Next section",
     scopus_link: "Scopus Author ID ↗",
@@ -804,6 +866,7 @@ function setLanguage(next){
   toggle.textContent=next==='en'?'IT':'EN';
   toggle.setAttribute('aria-label',next==='en'?'Passa alla versione italiana':'Switch to English version');
   renderMaterials();
+  renderGallery();
   updateLabels();
 }
 
@@ -828,7 +891,7 @@ function updateLabels(){
   menuLinks.forEach((a,i)=>{
     const head=document.querySelector(`${a.hash} .view-head`);
     head.dataset.initial=a.textContent.trim()[0];
-    head.querySelector('.kicker').dataset.number=['I','II','III','IV','V','VI','VII'][i]||i+1;
+    head.querySelector('.kicker').dataset.number=['I','II','III','IV','V','VI','VII','VIII'][i]||i+1;
   });
 }
 function closeMenu(){$('menu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');}
@@ -850,6 +913,8 @@ menuLinks.forEach((link,i)=>{
   document.querySelector(link.hash).append(pager);
 });
 window.addEventListener('hashchange',()=>showView(true));
+// con un indirizzo diretto (es. #gallery) il browser scorrerebbe oltre la testata
+window.addEventListener('load',()=>{if(location.hash)requestAnimationFrame(()=>window.scrollTo(0,0));});
 $('menuToggle').addEventListener('click',()=>{
   const open=$('menu').classList.toggle('open');
   $('menuToggle').setAttribute('aria-expanded',String(open));
@@ -869,6 +934,38 @@ function renderMaterials(){
 </a>`).join('');
 }
 
+/* ---------- Gallery (gallery.json, modificabile dal CMS) ---------- */
+let photos=[],photoIndex=0;
+const caption=p=>(language==='en'&&p.didascalia_en)||p.didascalia||'';
+function renderGallery(){
+  const text=translations[language];
+  $('gallery-photos').innerHTML=photos.map((p,i)=>`<button type="button" class="photo-card" data-index="${i}" aria-label="${escapeHtml(text.photo_open+(caption(p)?': '+caption(p):''))}"><span><img src="${escapeHtml(p.immagine)}" alt="${escapeHtml(caption(p))}" loading="lazy"></span>${caption(p)?`<small>${escapeHtml(caption(p))}</small>`:''}</button>`).join('');
+  $('lightboxClose').setAttribute('aria-label',text.photo_close);
+  $('lightboxPrev').setAttribute('aria-label',text.photo_previous);
+  $('lightboxNext').setAttribute('aria-label',text.photo_next);
+}
+function showPhoto(i){
+  photoIndex=(i+photos.length)%photos.length;
+  const p=photos[photoIndex];
+  $('lightboxImage').src=p.immagine;
+  $('lightboxImage').alt=caption(p);
+  $('lightboxCaption').textContent=caption(p);
+  $('lightboxPrev').hidden=$('lightboxNext').hidden=photos.length<2;
+}
+$('gallery-photos').addEventListener('click',e=>{
+  const card=e.target.closest('.photo-card');
+  if(card){showPhoto(Number(card.dataset.index));$('lightbox').showModal();}
+});
+$('lightboxClose').addEventListener('click',()=>$('lightbox').close());
+$('lightboxPrev').addEventListener('click',()=>showPhoto(photoIndex-1));
+$('lightboxNext').addEventListener('click',()=>showPhoto(photoIndex+1));
+$('lightbox').addEventListener('click',e=>{if(!e.target.closest('img,button'))$('lightbox').close();});
+$('lightbox').addEventListener('keydown',e=>{
+  if(photos.length>1&&e.key==='ArrowLeft')showPhoto(photoIndex-1);
+  if(photos.length>1&&e.key==='ArrowRight')showPhoto(photoIndex+1);
+});
+window.addEventListener('hashchange',()=>{if($('lightbox').open)$('lightbox').close();});
+
 $('languageToggle').addEventListener('click',()=>setLanguage(language==='en'?'it':'en'));
 $('year').textContent=new Date().getFullYear();
 setLanguage(language);
@@ -880,6 +977,7 @@ loadJson('site-texts.json').then(data=>{
   for(const lang of ['it','en'])for(const [key,text] of Object.entries(data[lang]||{}))if(text)translations[lang][key]=text;
   setLanguage(language);
 }).catch(console.error);
+loadJson('gallery.json').then(data=>{photos=(data.foto||[]).filter(p=>p&&p.immagine);renderGallery();}).catch(console.error);
 loadJson('didattica.json').then(data=>{materials=data.materiali||[];renderMaterials();}).catch(console.error);
 </script>
 </body>
