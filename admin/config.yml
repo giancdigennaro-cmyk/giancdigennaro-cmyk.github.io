@@ -1,3 +1,4 @@
+```yaml
 backend:
   name: turbo-github
   turbo_site_id: 3c69c5e1-f217-41d2-9587-8812c9d813d5
@@ -37,6 +38,7 @@ collections:
               - label: "Biography"
                 name: profile_copy
                 widget: text
+
   - name: didattica
     label: "Materiali didattici"
     files:
@@ -60,3 +62,4 @@ collections:
               - label: "File PDF o presentazione"
                 name: file
                 widget: file
+```
