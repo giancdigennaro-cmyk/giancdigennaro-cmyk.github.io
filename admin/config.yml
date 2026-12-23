@@ -37,3 +37,26 @@ collections:
               - label: "Biography"
                 name: profile_copy
                 widget: text
+  - name: didattica
+    label: "Materiali didattici"
+    files:
+      - name: materiali
+        label: "Archivio dei materiali"
+        file: "didattica.json"
+        fields:
+          - label: "Materiali"
+            name: materiali
+            widget: list
+            fields:
+              - label: "Titolo"
+                name: titolo
+                widget: string
+              - label: "Descrizione"
+                name: descrizione
+                widget: text
+              - label: "Area didattica"
+                name: area
+                widget: string
+              - label: "File PDF o presentazione"
+                name: file
+                widget: file
