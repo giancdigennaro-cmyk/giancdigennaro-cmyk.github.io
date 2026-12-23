@@ -1,6 +1,7 @@
 backend:
   name: turbo-github
-  turbo_site_id: DA_INSERIRE
+  turbo_site_id: 3c69c5e1-f217-41d2-9587-8812c9d813d5
+  branch: main
 
 site_url: https://giancdigennaro-cmyk.github.io
 media_folder: "materiali"
