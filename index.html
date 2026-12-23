@@ -103,6 +103,8 @@ footer{background:#17262b}
 @media(max-width:850px){.topbar{height:78px}.hero-inner{min-height:auto;gap:52px;padding:76px 0 68px}.hero-art{justify-content:center;padding-right:0;min-height:360px}.hero-portrait{width:min(330px,78%)}.hero-portrait img{height:410px}.hero-signature{margin-bottom:25px}}
 @media(max-width:520px){.hero-inner{padding:60px 0 55px}.hero h1{font-size:49px}.hero-signature{font-size:8px;letter-spacing:.16em}.hero-art{min-height:300px}.hero-portrait{width:76%}.hero-portrait img{height:340px}.hero-portrait:before{inset:-12px 12px 12px -12px}.topbar{height:72px}.brand{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Didattica: la scheda 04 introduce, a tutta larghezza, il catalogo dei materiali */
+.teaching-grid .teaching-card:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -204,8 +206,9 @@ const box=document.getElementById('didattica-materiali');
 if(!box||!data.materiali)return;
 box.innerHTML=data.materiali.map(m=>`
 <a class="teaching-card" href="${m.file}" target="_blank">
-<strong>${m.titolo}</strong><br>
-<span>${m.descrizione||''} · ${m.area||''}</span>
+<div class="tag">${m.area||''}</div>
+<h3>${m.titolo}</h3>
+<p>${m.descrizione||''}</p>
 </a>`).join('');
 })
 .catch(()=>{});
