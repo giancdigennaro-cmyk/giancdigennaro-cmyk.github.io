@@ -4,13 +4,13 @@
       "titolo": "La coscienza: modelli teorici e basi neurobiologiche",
       "descrizione": "Dispensa didattica sulla coscienza e le sue implicazioni cliniche nell'epilessia.",
       "area": "Coscienza e neuroscienze",
-      "file": "materiali/dispensa-coscienza.pdf"
+     "file": "/dispensa-coscienza.pdf"
     },
     {
       "titolo": "Coscienza, cervello ed esperienza",
       "descrizione": "Traccia delle slide per la lezione sulla coscienza.",
       "area": "Coscienza e neuroscienze",
-      "file": "materiali/traccia-slide-coscienza.pdf"
+     "file": "/traccia-slide-coscienza.pdf"
     }
   ]
 }
