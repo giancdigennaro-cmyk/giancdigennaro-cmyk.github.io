@@ -125,78 +125,127 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;text-wrap:balance}
 .btn.secondary:hover{background:rgba(255,255,255,.08)}
 .hero-portrait{position:relative;justify-self:end;width:min(370px,100%,52vh);margin:18px 0 0 18px}
 .hero-portrait:before{content:'';position:absolute;z-index:-1;left:-18px;top:-18px;width:100%;aspect-ratio:4/5;border:1px solid rgba(194,167,127,.6)}
-.hero-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 34%;filter:grayscale(100%) contrast(1.04);box-shadow:0 30px 80px rgba(0,0,0,.32)}
+.photo{overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.38)}
+/* leggero ingrandimento: nasconde il bordo sfumato della foto */
+.hero-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 34%;filter:grayscale(100%) contrast(1.04);transform:scale(1.035)}
 .hero-portrait figcaption{margin-top:26px;text-align:right;font:500 10px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 
+/* Ingresso della schermata iniziale */
+.js .hero.active{animation:none}
+.js .hero.active .hero-inner>div>*,.js .hero.active .hero-portrait{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.js .hero.active .hero-inner>div>:nth-child(3){animation-delay:.08s}
+.js .hero.active .hero-inner>div>:nth-child(4){animation-delay:.16s}
+.js .hero.active .hero-inner>div>:nth-child(n+5){animation-delay:.24s}
+.js .hero.active .hero-portrait{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
 /* ---------- Apertura di ogni sezione ---------- */
-.view-head{position:relative;overflow:hidden;background:var(--navy);color:var(--cream);padding:64px 0 60px}
-.view-head:after{content:'';position:absolute;width:520px;height:520px;right:-200px;top:-300px;border:1px solid rgba(194,167,127,.2);border-radius:50%;box-shadow:0 0 0 70px rgba(194,167,127,.03),0 0 0 150px rgba(194,167,127,.02);pointer-events:none}
-.view-head .shell{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;align-items:end}
-.view-head .kicker{color:var(--gold)}
-.view-head h2{margin-top:14px;font-size:clamp(36px,4.6vw,58px);line-height:1.12;letter-spacing:-.03em}
-.view-head .intro{font-size:15px;line-height:1.8;color:#c3ccc7}
+.view-head{position:relative;overflow:hidden;isolation:isolate;background:var(--navy);color:var(--cream);padding:clamp(64px,11vh,112px) 0 clamp(52px,8vh,80px)}
+/* grande iniziale in filigrana, come la G della schermata iniziale */
+.view-head:before{content:attr(data-initial);position:absolute;z-index:-1;right:6%;top:50%;transform:translateY(-54%);font:clamp(260px,34vw,460px)/1 var(--serif);color:rgba(245,240,229,.035);pointer-events:none}
+.view-head:after{content:'';position:absolute;z-index:-1;width:520px;height:520px;right:-200px;top:-300px;border:1px solid rgba(194,167,127,.2);border-radius:50%;box-shadow:0 0 0 70px rgba(194,167,127,.03),0 0 0 150px rgba(194,167,127,.02);pointer-events:none}
+.view-head .shell{display:grid;grid-template-columns:1.35fr 1fr;gap:28px 80px;align-items:end}
+.view-head .kicker{display:flex;align-items:center;gap:16px;color:var(--gold)}
+.view-head .kicker:before{content:'';width:36px;height:1px;background:var(--gold)}
+.view-head h2{margin-top:22px;font-size:clamp(38px,5.2vw,68px);line-height:1.1;letter-spacing:-.035em}
+.view-head .intro{padding-left:28px;border-left:1px solid rgba(194,167,127,.4);font-size:15px;line-height:1.85;color:#c3ccc7}
 
 /* ---------- Blocchi interni ---------- */
-.block{padding:76px 0}
+.block{padding:clamp(72px,11vh,112px) 0}
 .block.alt{background:var(--sand)}
-.block-head{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 64px;align-items:end;margin-bottom:44px}
-.block-head h3{margin-top:12px;font-size:clamp(29px,3.4vw,42px);line-height:1.18;letter-spacing:-.025em}
+.block-head{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 80px;align-items:end;margin-bottom:clamp(40px,6vh,60px)}
+.block-head h3{margin-top:14px;font-size:clamp(31px,3.8vw,48px);line-height:1.16;letter-spacing:-.03em}
 .block-head .intro{color:var(--muted);font-size:15px}
-.prose{max-width:760px;margin-left:auto}
-.prose p+p,.prose>*+*{margin-top:20px}
-.prose .paragraphs p:first-child:not(.plain p){font:clamp(20px,2vw,24px)/1.6 var(--serif);color:#2b3c42}
-.textlink{display:inline-block;padding-bottom:4px;border-bottom:1px solid var(--gold);font:500 11px/1.6 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dark);transition:color .2s}
+.textlink{display:inline-block;padding-bottom:5px;border-bottom:1px solid var(--gold);font:500 11px/1.6 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dark);transition:color .2s}
 .textlink:hover{color:var(--navy)}
-.links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:24px}
+.after-essay{margin-top:44px}
+.links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:26px}
 
-.grid{display:grid;gap:18px}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.catalog{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:32px}
-.card h3,.card h4{margin:14px 0 10px;font-size:24px;line-height:1.28;color:#20343d}
-.card p{font-size:15px;color:var(--muted)}
-.card .number{font:italic 18px/1.4 var(--serif);color:var(--gold-dark)}
-.card .open{margin-top:auto;padding-top:22px;font:500 11px/1.6 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dark)}
-a.card{transition:transform .25s,border-color .25s,box-shadow .25s}
-a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 36px rgba(35,44,42,.09)}
+/* Testi lunghi: primo paragrafo in evidenza, il resto su due colonne */
+.essay{columns:2;column-gap:72px;font-size:16px;line-height:1.85;color:#36454a}
+.essay p{break-inside:avoid;padding-bottom:20px}
+.essay>p:first-child,.essay>.paragraphs:first-child>p:first-child{column-span:all;max-width:940px;padding-bottom:clamp(32px,5vh,48px);font:clamp(23px,2.5vw,33px)/1.5 var(--serif);letter-spacing:-.012em;color:#20343d;text-wrap:pretty}
+.essay.single{columns:auto}
+.essay.single>p:first-child{padding-bottom:0}
+.essay.compact{margin-bottom:clamp(40px,6vh,60px)}
+.essay.compact>p:first-child{max-width:880px;font:17px/1.9 var(--sans);letter-spacing:0;color:#36454a}
 
-.quote{background:var(--sand);padding:72px 0}
-.quote blockquote{max-width:940px;font:clamp(28px,3.8vw,46px)/1.35 var(--serif);letter-spacing:-.02em;color:#1c3039}
+/* Colonne separate da filetti */
+.columns{display:grid;gap:44px 48px}
+.columns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.essay+.columns{margin-top:clamp(40px,7vh,68px)}
+.column{position:relative;display:block;padding-top:26px;border-top:1px solid #cbbfa9}
+.column:before{content:'';position:absolute;left:0;top:-1px;width:44px;height:1px;background:var(--gold-dark);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.column:hover:before{width:100%}
+.column h3,.column h4{margin:14px 0 12px;font-size:27px;line-height:1.24;letter-spacing:-.015em;color:#20343d}
+.column p{font-size:15px;line-height:1.8;color:var(--muted)}
+.column .number{font:italic 20px/1.4 var(--serif);color:var(--gold-dark)}
+.roles h3{font-size:clamp(32px,3.6vw,44px);letter-spacing:-.03em}
+.roles p{max-width:470px;font-size:16px}
+.paths .column{padding-right:52px}
+.paths .column:after{content:'→';position:absolute;right:4px;top:30px;font:26px/1 var(--serif);color:var(--gold-dark);transition:transform .3s}
+.paths .column:hover:after{transform:translateX(6px)}
+.paths h4{margin-top:0;transition:color .2s}
+.paths .column:hover h4{color:var(--gold-dark)}
+
+/* Citazione */
+.quote{background:var(--sand);padding:clamp(84px,14vh,144px) 0;text-align:center}
+.quote .shell:before{content:'';display:block;width:1px;height:56px;margin:0 auto 36px;background:var(--gold)}
+.quote blockquote{max-width:940px;margin:0 auto;font:clamp(29px,4.1vw,52px)/1.32 var(--serif);letter-spacing:-.025em;color:#1c3039;text-wrap:balance}
 .quote blockquote span{font-style:italic;color:var(--gold-dark)}
-.quote .attribution{margin-top:26px;color:#6b5a41}
+.quote .attribution{margin-top:34px;color:#6b5a41}
 
-.pub-group+.pub-group{margin-top:60px}
-.pub-group>h3{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:27px;line-height:1.3;color:#6f5733}
-.pub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pub-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:28px;transition:border-color .25s}
-.pub-card:hover{border-color:var(--gold)}
-.pub-year{font:500 11px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
-.pub-card h4{margin:12px 0 10px;font-size:20px;line-height:1.35;color:#20343d}
-.pub-card p{margin-bottom:18px;font-size:14px;line-height:1.7;color:var(--muted)}
-.pub-card a{align-self:flex-start;margin-top:auto;border-bottom:1px solid var(--gold);font-size:13px;color:var(--gold-dark);overflow-wrap:anywhere}
-.pub-card a:hover{color:var(--navy)}
-.profiles{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
-.profiles a{border:1px solid #c5b9a5;padding:13px 18px;font-size:13px;color:#6b5a41;transition:background .2s,color .2s}
+/* Pubblicazioni: elenco bibliografico */
+.pub-group+.pub-group{margin-top:clamp(64px,10vh,96px)}
+.pub-group>h3{margin-bottom:26px;font-size:clamp(25px,2.7vw,34px);line-height:1.25;letter-spacing:-.02em;color:#6f5733}
+.pub{display:grid;grid-template-columns:96px minmax(0,1fr) 250px;gap:8px 40px;padding:28px 0;border-top:1px solid var(--line);transition:border-color .3s}
+.pub-list .pub:last-child{border-bottom:1px solid var(--line)}
+.pub:hover{border-top-color:var(--gold)}
+.pub-year{font:italic 23px/1.35 var(--serif);color:var(--gold-dark)}
+.pub h4{font-size:21px;line-height:1.38;letter-spacing:-.008em;color:#20343d;text-wrap:pretty}
+.pub p{margin-top:9px;font-size:14px;line-height:1.7;color:var(--muted)}
+.pub-side{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:5px;font-size:13px;line-height:1.55}
+.pub-side span{color:#46545a}
+.pub-side a{border-bottom:1px solid #d3c3a6;color:var(--gold-dark);overflow-wrap:anywhere;transition:border-color .2s,color .2s}
+.pub-side a:hover{border-color:var(--navy);color:var(--navy)}
+.profiles{display:flex;flex-wrap:wrap;gap:12px;margin-top:52px}
+.profiles a{border:1px solid #c5b9a5;padding:15px 22px;font-size:13px;color:#6b5a41;transition:background .2s,color .2s}
 .profiles a:hover{background:var(--navy);border-color:var(--navy);color:var(--cream)}
 
-.catalog-note{margin-top:22px;font-size:14px;color:var(--muted)}
-.resource-note{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 28px;margin-top:36px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--gold)}
+/* Materiali didattici: come copertine di libri */
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:40px 32px}
+.book{display:flex;flex-direction:column}
+.book .cover{position:relative;display:flex;flex-direction:column;min-height:310px;padding:38px 36px 34px;background:var(--navy);color:var(--cream);box-shadow:0 14px 34px rgba(23,38,43,.16);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.book .cover:before{content:'';position:absolute;inset:13px;border:1px solid rgba(194,167,127,.42);pointer-events:none}
+.book .cover .kicker{color:var(--gold);font-size:10px}
+.book .cover h4{margin:auto 0;padding:22px 0;font-size:27px;line-height:1.25;letter-spacing:-.018em}
+.book .cover .format{font:italic 15px/1.4 var(--serif);color:var(--gold)}
+.book:hover .cover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(23,38,43,.26)}
+.book p{margin:24px 0 16px;font-size:15px;line-height:1.75;color:var(--muted)}
+.book .textlink{align-self:flex-start;margin-top:auto}
+.catalog-note{margin-top:40px;font-size:14px;color:var(--muted)}
+.resource-note{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 30px;margin-top:28px;padding:30px 0;border-top:1px solid #cbbfa9;border-bottom:1px solid #cbbfa9}
 .resource-note .mark{font:34px/1 var(--serif);color:var(--gold-dark)}
-.resource-note h4{font-size:22px;line-height:1.3}
+.resource-note h4{font-size:24px;line-height:1.3}
 .resource-note p{font-size:15px;color:var(--muted)}
 
-.contact-value{font:24px/1.4 var(--serif);color:#20343d;overflow-wrap:anywhere}
-.contact-value a{border-bottom:1px solid var(--gold)}
+/* Contatti */
+.contact-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px 48px;align-items:baseline;padding:34px 0;border-top:1px solid #cbbfa9}
+.contact-row:last-child{border-bottom:1px solid #cbbfa9}
+.contact-value{font:clamp(23px,2.9vw,36px)/1.35 var(--serif);letter-spacing:-.02em;color:#20343d;overflow-wrap:anywhere}
+.contact-value a{background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:color .2s}
 .contact-value a:hover{color:var(--gold-dark)}
-.contact-grid .card .kicker{margin-bottom:12px}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:44px;font-size:13px;color:var(--muted)}
 
 /* ---------- Sezione precedente / successiva ---------- */
-.pager{border-top:1px solid var(--line)}
-.pager .shell{display:flex;justify-content:space-between;gap:20px;padding:26px 0}
-.pager a{font:20px/1.4 var(--serif);color:#20343d}
-.pager a:hover{color:var(--gold-dark)}
+.pager{background:var(--navy);color:var(--cream)}
+.pager .shell{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:44px 0}
+.pager a{display:block;transition:color .2s}
+.pager a:hover{color:var(--gold)}
+.pager small{display:block;margin-bottom:6px;font:500 10px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pager b{font:clamp(21px,2.6vw,32px)/1.25 var(--serif);letter-spacing:-.02em}
+.pager [data-dir=next]{margin-left:auto;text-align:right}
 
 /* ---------- Tablet e telefono ---------- */
 @media(max-width:1080px){
@@ -214,11 +263,15 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
   .hero-inner{grid-template-columns:1fr;gap:44px;padding:48px 0 52px}
   .hero-portrait{justify-self:center;width:min(300px,78%);margin:18px 0 0 12px}
   .hero-portrait:before{left:-12px;top:-12px}
-  .view-head{padding:48px 0 44px}
+  .view-head{padding:52px 0 46px}
   .view-head .shell,.block-head{grid-template-columns:1fr}
-  .block,.quote{padding:54px 0}
-  .prose{margin-left:0}
-  .grid.three{grid-template-columns:1fr}
+  .view-head .intro{padding-left:20px}
+  .block{padding:60px 0}
+  .quote{padding:72px 0}
+  .essay{columns:auto}
+  .columns.three{grid-template-columns:1fr}
+  .pub{grid-template-columns:68px minmax(0,1fr);gap:12px 20px}
+  .pub-side{grid-column:2;gap:6px;padding-top:4px}
 }
 @media(max-width:620px){
   :root{--header:74px}
@@ -230,10 +283,15 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
   .nav{padding-left:18px;padding-right:18px}
   .hero h1{font-size:clamp(34px,10.6vw,46px)}
   .btn{width:100%}
-  .grid.two,.pub-grid{grid-template-columns:1fr}
-  .card,.pub-card{padding:24px}
-  .resource-note{grid-template-columns:1fr;padding:24px}
-  .pager a{font-size:17px}
+  .columns.two{grid-template-columns:1fr}
+  .columns{gap:36px}
+  .pub{grid-template-columns:1fr;padding:24px 0}
+  .pub-side{grid-column:1}
+  .pub h4{font-size:19px}
+  .book .cover{min-height:270px}
+  .resource-note{grid-template-columns:1fr}
+  .contact-row{grid-template-columns:1fr;padding:24px 0}
+  .pager .shell{padding:32px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.js .view{display:block}.topbar,.pager{display:none}}
@@ -269,32 +327,32 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
 <div class="hero-meta" data-i18n="hero_meta">Attività clinica&nbsp;&nbsp; / &nbsp;&nbsp;Ricerca&nbsp;&nbsp; / &nbsp;&nbsp;Didattica</div>
 <div class="actions"><a class="btn primary" data-i18n="cta_profile" href="#profile">Scopri il mio lavoro</a><a class="btn secondary" data-i18n="cta_publications" href="#publications">Pubblicazioni scientifiche</a></div>
 </div>
-<figure class="hero-portrait"><img alt="Giancarlo Di Gennaro, neurologo ed epilettologo" src="ritratto-giancarlo.jpg"><figcaption data-i18n="portrait_caption">Cervello · Mente · Esperienza</figcaption></figure>
+<figure class="hero-portrait"><div class="photo"><img alt="Giancarlo Di Gennaro, neurologo ed epilettologo" src="ritratto-giancarlo.jpg" width="760" height="896"></div><figcaption data-i18n="portrait_caption">Cervello · Mente · Esperienza</figcaption></figure>
 </div></section>
 
 <!-- ==================== PROFILO ==================== -->
 <section class="view" id="profile">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="profile_kicker">La medicina e il pensiero</div><h2 class="view-title" tabindex="-1" data-i18n="profile_title">Medicina, ricerca<br>e mente umana.</h2></div></div></div>
-<div class="block"><div class="shell"><div class="prose">
+<div class="block"><div class="shell"><div class="essay">
 <div class="paragraphs" data-i18n="profile_copy" data-paragraphs><p>Sono un neurologo epilettologo. Da oltre venticinque anni mi occupo dello studio, della diagnosi e del trattamento delle epilessie, con particolare attenzione alle forme farmacoresistenti, alla chirurgia dell'epilessia e alle strategie terapeutiche innovative, tra cui la neurostimolazione vagale.</p>
 <p>Svolgo la mia attività clinica e scientifica presso l'IRCCS Neuromed di Pozzilli, dove dirigo il Centro per lo Studio e la Cura dell'Epilessia. Da settembre 2026 sono Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies.</p>
 <p>La mia attività di ricerca si è sviluppata intorno alle diverse dimensioni dell'epilessia: quella biologica ed elettroclinica, quella cognitiva e quella psicologica e sociale. Nel tempo, l'interesse per la pratica neurologica si è esteso allo studio della coscienza, dell'identità personale, della libertà e dello stigma, temi nei quali le neuroscienze incontrano la filosofia e le scienze umane.</p>
 <p>Credo che comprendere una malattia neurologica significhi andare oltre la descrizione dei suoi meccanismi e delle sue manifestazioni cliniche. Significa interrogarsi anche su ciò che essa rappresenta nell'esperienza di chi ne è coinvolto, sulle trasformazioni che può introdurre nella vita individuale e sulle possibilità che la cura può contribuire a restituire.</p></div>
-<div class="paragraphs plain" data-i18n="profile_path" data-paragraphs><p>Sono responsabile dell’Unità Operativa Complessa dedicata allo studio e alla cura dell’epilessia e del percorso di valutazione dei pazienti candidati al trattamento chirurgico. Nel corso degli anni ho maturato una specifica esperienza nella gestione delle epilessie focali complesse, delle encefalopatie dello sviluppo ed epilettiche e dei disturbi parossistici di difficile inquadramento diagnostico.</p>
+<div class="paragraphs" data-i18n="profile_path" data-paragraphs><p>Sono responsabile dell’Unità Operativa Complessa dedicata allo studio e alla cura dell’epilessia e del percorso di valutazione dei pazienti candidati al trattamento chirurgico. Nel corso degli anni ho maturato una specifica esperienza nella gestione delle epilessie focali complesse, delle encefalopatie dello sviluppo ed epilettiche e dei disturbi parossistici di difficile inquadramento diagnostico.</p>
 <p>La mia attività universitaria si sviluppa nel dialogo tra neurologia clinica, neuroscienze cognitive e studio della mente, con particolare interesse per i rapporti tra attività cerebrale, coscienza ed esperienza soggettiva.</p>
 <p>La mia attività di ricerca si è concentrata soprattutto sulla caratterizzazione elettroclinica delle epilessie farmacoresistenti, sui predittori di esito della chirurgia, sulla neurostimolazione vagale e sugli aspetti cognitivi, emotivi e psicosociali della malattia. Ho coordinato progetti di ricerca nazionali e partecipato a studi multicentrici e collaborazioni internazionali, ricoprendo anche ruoli di Principal Investigator.</p>
 <p>Sono stato Coordinatore del Gruppo di Studio Epilessia della Società Italiana di Neurologia e ho partecipato alle attività scientifiche della European Academy of Neurology e della Lega Italiana Contro l’Epilessia. Sono Associate Editor di <em>Frontiers in Neurology</em> e svolgo attività editoriale e di revisione per diverse riviste scientifiche internazionali.</p></div>
-<div class="paragraphs plain" data-i18n="profile_more" data-paragraphs><p>Accanto alla dimensione clinica e sperimentale, coltivo un interesse per le implicazioni filosofiche e antropologiche della neurologia. Mi interessa in particolare il modo in cui una condizione neurologica possa incidere non soltanto sul funzionamento del cervello, ma anche sull’identità personale, sulla coscienza, sulle relazioni e sulle possibilità di vita.</p>
+<div class="paragraphs" data-i18n="profile_more" data-paragraphs><p>Accanto alla dimensione clinica e sperimentale, coltivo un interesse per le implicazioni filosofiche e antropologiche della neurologia. Mi interessa in particolare il modo in cui una condizione neurologica possa incidere non soltanto sul funzionamento del cervello, ma anche sull’identità personale, sulla coscienza, sulle relazioni e sulle possibilità di vita.</p>
 <p>In questa prospettiva, l’epilessia non coincide con le crisi che la manifestano: è una condizione che coinvolge la persona nella sua interezza e che richiede uno sguardo capace di tenere insieme conoscenza scientifica, esperienza individuale e dimensione umana della cura.</p></div>
-<a class="textlink" data-i18n="profile_link" href="#work">Esplora le aree di attività&nbsp; ↗</a>
-</div></div></div>
+</div>
+<a class="textlink after-essay" data-i18n="profile_link" href="#work">Esplora le aree di attività&nbsp; ↗</a></div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="teaching_kicker">La conoscenza in circolo</div><h3 data-i18n="teaching_title">Ricerca, didattica<br>e risorse aperte.</h3></div><p class="intro" data-i18n="teaching_intro">Uno spazio dedicato ai contributi scientifici, alla didattica universitaria e ai materiali messi a disposizione di studenti e lettori.</p></div>
-<div class="grid two">
-<a class="card" href="#publications"><h4 data-i18n="path1_title">Pubblicazioni scientifiche</h4><p data-i18n="path1_text">Selezione di ricerche, articoli scientifici e collegamenti ai profili bibliografici.</p></a>
-<a class="card" href="#didattica"><h4 data-i18n="path2_title">Didattica universitaria</h4><p data-i18n="path2_text">Lezioni e risorse didattiche di neurologia, scienze cognitive e neuroscienze.</p></a>
-<a class="card" href="#perspectives"><h4 data-i18n="path3_title">Prospettive e saggi</h4><p data-i18n="path3_text">Riflessioni su coscienza, epilessia, rapporto mente-corpo e condizione umana.</p></a>
-<a class="card" href="#appointments"><h4 data-i18n="path4_title">Affiliazioni accademiche</h4><p data-i18n="path4_text">Attività accademica presso UniNEUROMED e attività clinico-scientifica presso IRCCS NEUROMED.</p></a>
+<div class="columns two paths">
+<a class="column" href="#publications"><h4 data-i18n="path1_title">Pubblicazioni scientifiche</h4><p data-i18n="path1_text">Selezione di ricerche, articoli scientifici e collegamenti ai profili bibliografici.</p></a>
+<a class="column" href="#didattica"><h4 data-i18n="path2_title">Didattica universitaria</h4><p data-i18n="path2_text">Lezioni e risorse didattiche di neurologia, scienze cognitive e neuroscienze.</p></a>
+<a class="column" href="#perspectives"><h4 data-i18n="path3_title">Prospettive e saggi</h4><p data-i18n="path3_text">Riflessioni su coscienza, epilessia, rapporto mente-corpo e condizione umana.</p></a>
+<a class="column" href="#appointments"><h4 data-i18n="path4_title">Affiliazioni accademiche</h4><p data-i18n="path4_text">Attività accademica presso UniNEUROMED e attività clinico-scientifica presso IRCCS NEUROMED.</p></a>
 </div>
 </div></div>
 </section>
@@ -302,32 +360,32 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
 <!-- ==================== INCARICHI ==================== -->
 <section class="view" id="appointments">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="appointments_kicker">Incarichi clinici e accademici</div><h2 class="view-title" tabindex="-1" data-i18n="appointments_title">Dove la pratica clinica<br>incontra la ricerca.</h2></div><p class="intro" data-i18n="appointments_intro">Un percorso professionale fondato sulla cura delle persone, sulla didattica universitaria e sullo sviluppo della ricerca clinica e traslazionale.</p></div></div>
-<div class="block"><div class="shell grid two">
-<article class="card"><div class="kicker" data-i18n="appointment1_label">01 / Clinica</div><h3>IRCCS NEUROMED</h3><p data-i18n="appointment1">Direttore / Responsabile del Centro Epilessia, con attività clinica e scientifica nell’ambito dell’epilettologia e dell’assistenza neurologica.</p><div class="links"><a class="textlink" data-i18n="institution_link1" href="https://neuromed.it/ambulatori/centro-lo-studio-la-cura-dellepilessia/" rel="noopener" target="_blank">Sito istituzionale ↗</a><a class="textlink" href="https://www.neuromed.it/" rel="noopener" target="_blank">NEUROMED ↗</a></div></article>
-<article class="card"><div class="kicker" data-i18n="appointment2_label">02 / Accademia</div><h3>UniNEUROMED</h3><p data-i18n="appointment2">Da settembre 2026, Professore Associato di Neurologia, con attività nella formazione universitaria e nello sviluppo della didattica in scienze cognitive e neuroscienze.</p><div class="links"><a class="textlink" data-i18n="institution_link2" href="https://www.unineuromed.it/" rel="noopener" target="_blank">Sito universitario ↗</a></div></article>
+<div class="block"><div class="shell columns two roles">
+<article class="column"><div class="kicker" data-i18n="appointment1_label">01 / Clinica</div><h3>IRCCS NEUROMED</h3><p data-i18n="appointment1">Direttore / Responsabile del Centro Epilessia, con attività clinica e scientifica nell’ambito dell’epilettologia e dell’assistenza neurologica.</p><div class="links"><a class="textlink" data-i18n="institution_link1" href="https://neuromed.it/ambulatori/centro-lo-studio-la-cura-dellepilessia/" rel="noopener" target="_blank">Sito istituzionale ↗</a><a class="textlink" href="https://www.neuromed.it/" rel="noopener" target="_blank">NEUROMED ↗</a></div></article>
+<article class="column"><div class="kicker" data-i18n="appointment2_label">02 / Accademia</div><h3>UniNEUROMED</h3><p data-i18n="appointment2">Da settembre 2026, Professore Associato di Neurologia, con attività nella formazione universitaria e nello sviluppo della didattica in scienze cognitive e neuroscienze.</p><div class="links"><a class="textlink" data-i18n="institution_link2" href="https://www.unineuromed.it/" rel="noopener" target="_blank">Sito universitario ↗</a></div></article>
 </div></div>
 </section>
 
 <!-- ==================== ATTIVITÀ ==================== -->
 <section class="view" id="work">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="work_kicker">Aree di attività</div><h2 class="view-title" tabindex="-1" data-i18n="work_title">Un campo di domande connesse.</h2></div><p class="intro" data-i18n="work_intro">Osservazione clinica, ricerca e riflessione si alimentano reciprocamente. Queste sono le principali dimensioni della mia attività professionale.</p></div></div>
-<div class="block"><div class="shell grid three">
-<article class="card"><div class="number">01</div><h3 data-i18n="card1_title">Epilessia e neurologia clinica</h3><p data-i18n="card1_text">Diagnosi, trattamento e presa in carico nel tempo, con attenzione alla persona oltre il controllo delle crisi.</p></article>
-<article class="card"><div class="number">02</div><h3 data-i18n="card2_title">Ricerca e cognizione</h3><p data-i18n="card2_text">Ricerca sull’epilessia, neuropsicologia, sonno, coscienza e conseguenze cognitive delle condizioni neurologiche.</p></article>
-<article class="card"><div class="number">03</div><h3 data-i18n="card3_title">Umanesimo e società</h3><p data-i18n="card3_text">Stigma, identità, libertà ed esperienza sociale della malattia, in dialogo con la filosofia e le scienze umane.</p></article>
+<div class="block"><div class="shell columns three">
+<article class="column"><div class="number">01</div><h3 data-i18n="card1_title">Epilessia e neurologia clinica</h3><p data-i18n="card1_text">Diagnosi, trattamento e presa in carico nel tempo, con attenzione alla persona oltre il controllo delle crisi.</p></article>
+<article class="column"><div class="number">02</div><h3 data-i18n="card2_title">Ricerca e cognizione</h3><p data-i18n="card2_text">Ricerca sull’epilessia, neuropsicologia, sonno, coscienza e conseguenze cognitive delle condizioni neurologiche.</p></article>
+<article class="column"><div class="number">03</div><h3 data-i18n="card3_title">Umanesimo e società</h3><p data-i18n="card3_text">Stigma, identità, libertà ed esperienza sociale della malattia, in dialogo con la filosofia e le scienze umane.</p></article>
 </div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="clinical_kicker">La pratica clinica</div><h3 data-i18n="clinical_title">La cura comincia<br/>dalla comprensione.</h3></div><p class="intro" data-i18n="clinical_intro">Un percorso che integra competenze neurologiche, strumenti diagnostici e attenzione alla persona.</p></div>
-<div class="prose"><p data-i18n="clinical_p1">Mi occupo di neurologia clinica, con una particolare dedizione allo studio e alla cura dell’epilessia.</p><p data-i18n="clinical_p2">Nel corso della mia attività ho sviluppato una specifica esperienza nella diagnosi e nel trattamento delle epilessie farmacoresistenti, nella valutazione prechirurgica e nella gestione dei pazienti candidati alla chirurgia dell’epilessia. Una parte rilevante del mio lavoro riguarda inoltre la neurostimolazione vagale, le epilessie complesse e le encefalopatie dello sviluppo ed epilettiche.</p><p data-i18n="clinical_p3">La pratica epilettologica richiede di integrare competenze differenti: osservazione clinica, elettroencefalografia, neuroimaging, valutazione neuropsicologica e conoscenza delle possibilità terapeutiche. La diagnosi non è mai soltanto il riconoscimento di un fenomeno elettrico: è un processo che cerca di comprendere la natura del disturbo, il suo significato e le sue conseguenze nella vita della persona.</p><p data-i18n="clinical_p4">Presso l’IRCCS Neuromed di Pozzilli, dove dirigo l’attività del Centro per lo Studio e la Cura dell’Epilessia, questo approccio si traduce in un percorso multidisciplinare che accompagna il paziente dalla definizione diagnostica alla scelta terapeutica, includendo, quando indicato, la valutazione per il trattamento chirurgico.</p><p data-i18n="clinical_p5">Credo che la cura dell’epilessia non possa essere misurata soltanto attraverso la riduzione o la scomparsa delle crisi. È necessario considerare anche la cognizione, l’equilibrio emotivo, le relazioni, l’autonomia e le possibilità di partecipazione alla vita quotidiana.</p></div>
+<div class="essay"><p data-i18n="clinical_p1">Mi occupo di neurologia clinica, con una particolare dedizione allo studio e alla cura dell’epilessia.</p><p data-i18n="clinical_p2">Nel corso della mia attività ho sviluppato una specifica esperienza nella diagnosi e nel trattamento delle epilessie farmacoresistenti, nella valutazione prechirurgica e nella gestione dei pazienti candidati alla chirurgia dell’epilessia. Una parte rilevante del mio lavoro riguarda inoltre la neurostimolazione vagale, le epilessie complesse e le encefalopatie dello sviluppo ed epilettiche.</p><p data-i18n="clinical_p3">La pratica epilettologica richiede di integrare competenze differenti: osservazione clinica, elettroencefalografia, neuroimaging, valutazione neuropsicologica e conoscenza delle possibilità terapeutiche. La diagnosi non è mai soltanto il riconoscimento di un fenomeno elettrico: è un processo che cerca di comprendere la natura del disturbo, il suo significato e le sue conseguenze nella vita della persona.</p><p data-i18n="clinical_p4">Presso l’IRCCS Neuromed di Pozzilli, dove dirigo l’attività del Centro per lo Studio e la Cura dell’Epilessia, questo approccio si traduce in un percorso multidisciplinare che accompagna il paziente dalla definizione diagnostica alla scelta terapeutica, includendo, quando indicato, la valutazione per il trattamento chirurgico.</p><p data-i18n="clinical_p5">Credo che la cura dell’epilessia non possa essere misurata soltanto attraverso la riduzione o la scomparsa delle crisi. È necessario considerare anche la cognizione, l’equilibrio emotivo, le relazioni, l’autonomia e le possibilità di partecipazione alla vita quotidiana.</p></div>
 </div></div>
 <div class="block"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="research_kicker">Temi di ricerca</div><h3 data-i18n="research_title">Domande che attraversano<br>i confini disciplinari.</h3></div><p class="intro" data-i18n="research_intro">Interessi di ricerca che mettono in relazione neurologia clinica, cognizione, esperienza psicosociale e fondamenti concettuali delle neuroscienze.</p></div>
-<div class="prose"><p data-i18n="research_p1">La mia attività di ricerca nasce dall’esperienza clinica e dal desiderio di comprendere l’epilessia nelle sue molteplici dimensioni: biologica, elettroclinica, cognitiva e psicosociale.</p><p data-i18n="research_p2">Una parte centrale del mio lavoro è dedicata allo studio delle epilessie farmacoresistenti, alla caratterizzazione dei loro fenotipi elettroclinici e all’identificazione dei fattori che possono orientare le scelte terapeutiche. Mi sono occupato in particolare degli esiti della chirurgia dell’epilessia, dei predittori di efficacia degli interventi e del ruolo della neurostimolazione vagale nel trattamento delle forme non adeguatamente controllate dalla terapia farmacologica.</p><p data-i18n="research_p3">Nel tempo, i miei interessi si sono estesi agli aspetti cognitivi ed emotivi dell’epilessia, alle modificazioni dell’esperienza soggettiva, alla qualità della vita e alle conseguenze psicologiche e sociali della malattia. In questa prospettiva, ho approfondito temi quali lo stigma, l’identità personale, il significato della guarigione e il rapporto tra libertà individuale e condizione neurologica.</p><p data-i18n="research_p4">Un ulteriore ambito di interesse riguarda lo studio della coscienza e dei rapporti tra attività cerebrale, processi mentali ed esperienza soggettiva. È un terreno nel quale la neurologia incontra le neuroscienze cognitive e il pensiero filosofico, aprendo interrogativi che non possono essere esauriti dalla sola descrizione dei meccanismi biologici.</p><p data-i18n="research_p5">Ho coordinato progetti di ricerca nazionali, partecipato a studi multicentrici e collaborazioni internazionali e svolto attività di Principal Investigator in studi clinici e osservazionali. Considero la ricerca un’estensione della pratica clinica: uno strumento per mettere alla prova le conoscenze, riconoscere i limiti delle interpretazioni consolidate e contribuire a una medicina più consapevole della complessità della persona.</p></div>
-<div class="grid two" style="margin-top:48px">
-<article class="card"><div class="number">01</div><h4 data-i18n="research1_title">Epilessia, cognizione e coscienza</h4><p data-i18n="research1_text">Consapevolezza, responsività, memoria e dimensioni neurocognitive dei disturbi epilettici.</p></article>
-<article class="card"><div class="number">02</div><h4 data-i18n="research2_title">Stigma e comorbilità sociale</h4><p data-i18n="research2_text">Conseguenze sociali dell’epilessia, stigma interiorizzato, partecipazione e qualità della vita.</p></article>
-<article class="card"><div class="number">03</div><h4 data-i18n="research3_title">Sonno e neuropsicologia</h4><p data-i18n="research3_text">Relazioni tra sonno, cognizione, disturbi neurologici e funzionamento quotidiano.</p></article>
-<article class="card"><div class="number">04</div><h4 data-i18n="research4_title">Epilessia lungo l’arco della vita</h4><p data-i18n="research4_text">Percorsi clinici, epilessie complesse, condizioni dello sviluppo e transizione tra contesti assistenziali.</p></article>
+<div class="essay"><p data-i18n="research_p1">La mia attività di ricerca nasce dall’esperienza clinica e dal desiderio di comprendere l’epilessia nelle sue molteplici dimensioni: biologica, elettroclinica, cognitiva e psicosociale.</p><p data-i18n="research_p2">Una parte centrale del mio lavoro è dedicata allo studio delle epilessie farmacoresistenti, alla caratterizzazione dei loro fenotipi elettroclinici e all’identificazione dei fattori che possono orientare le scelte terapeutiche. Mi sono occupato in particolare degli esiti della chirurgia dell’epilessia, dei predittori di efficacia degli interventi e del ruolo della neurostimolazione vagale nel trattamento delle forme non adeguatamente controllate dalla terapia farmacologica.</p><p data-i18n="research_p3">Nel tempo, i miei interessi si sono estesi agli aspetti cognitivi ed emotivi dell’epilessia, alle modificazioni dell’esperienza soggettiva, alla qualità della vita e alle conseguenze psicologiche e sociali della malattia. In questa prospettiva, ho approfondito temi quali lo stigma, l’identità personale, il significato della guarigione e il rapporto tra libertà individuale e condizione neurologica.</p><p data-i18n="research_p4">Un ulteriore ambito di interesse riguarda lo studio della coscienza e dei rapporti tra attività cerebrale, processi mentali ed esperienza soggettiva. È un terreno nel quale la neurologia incontra le neuroscienze cognitive e il pensiero filosofico, aprendo interrogativi che non possono essere esauriti dalla sola descrizione dei meccanismi biologici.</p><p data-i18n="research_p5">Ho coordinato progetti di ricerca nazionali, partecipato a studi multicentrici e collaborazioni internazionali e svolto attività di Principal Investigator in studi clinici e osservazionali. Considero la ricerca un’estensione della pratica clinica: uno strumento per mettere alla prova le conoscenze, riconoscere i limiti delle interpretazioni consolidate e contribuire a una medicina più consapevole della complessità della persona.</p></div>
+<div class="columns two">
+<article class="column"><div class="number">01</div><h4 data-i18n="research1_title">Epilessia, cognizione e coscienza</h4><p data-i18n="research1_text">Consapevolezza, responsività, memoria e dimensioni neurocognitive dei disturbi epilettici.</p></article>
+<article class="column"><div class="number">02</div><h4 data-i18n="research2_title">Stigma e comorbilità sociale</h4><p data-i18n="research2_text">Conseguenze sociali dell’epilessia, stigma interiorizzato, partecipazione e qualità della vita.</p></article>
+<article class="column"><div class="number">03</div><h4 data-i18n="research3_title">Sonno e neuropsicologia</h4><p data-i18n="research3_text">Relazioni tra sonno, cognizione, disturbi neurologici e funzionamento quotidiano.</p></article>
+<article class="column"><div class="number">04</div><h4 data-i18n="research4_title">Epilessia lungo l’arco della vita</h4><p data-i18n="research4_text">Percorsi clinici, epilessie complesse, condizioni dello sviluppo e transizione tra contesti assistenziali.</p></article>
 </div>
 </div></div>
 </section>
@@ -337,33 +395,33 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="pub_kicker">Lavori scientifici selezionati</div><h2 class="view-title" tabindex="-1" data-i18n="pub_title">Una ricerca, più<br>dimensioni della cura.</h2></div><p class="intro" data-i18n="pub_intro">La mia produzione scientifica riflette un percorso di ricerca sviluppato nel tempo intorno all’epilessia e alle neuroscienze. Comprende studi clinici, contributi neurofisiologici, lavori sulla chirurgia dell’epilessia e sulla neuromodulazione, ricerche sugli aspetti cognitivi e psicosociali della malattia e contributi dedicati al rapporto tra medicina, esperienza e pensiero. In questa sezione ho raccolto una selezione di pubblicazioni rappresentative dei principali ambiti del mio lavoro. La produzione scientifica completa è consultabile attraverso i miei profili bibliografici.</p></div></div>
 <div class="block"><div class="shell">
 <div class="pub-groups">
-<section class="pub-group"><h3 data-i18n="pub_group1">Epilettologia clinica, neurofisiologia e chirurgia</h3><div class="pub-grid">
-<article class="pub-card"><span class="pub-year">2003 · Clinical Neurophysiology</span><h4>Localizing significance of temporal intermittent rhythmic delta activity (TIRDA) in drug-resistant focal epilepsy</h4><p>Di Gennaro G, et al. Clin Neurophysiol. 2003;114(1):70–78.</p><a href="https://doi.org/10.1016/S1388-2457(02)00332-2" rel="noopener" target="_blank">DOI: 10.1016/S1388-2457(02)00332-2 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2004 · Clinical Neurophysiology</span><h4>Ictal heart rate increase precedes EEG discharge in drug-resistant mesial temporal lobe seizures</h4><p>Di Gennaro G, et al. Clin Neurophysiol. 2004;115(5):1169–1177.</p><a href="https://doi.org/10.1016/j.clinph.2003.12.016" rel="noopener" target="_blank">DOI: 10.1016/j.clinph.2003.12.016 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2004 · Clinical Neurophysiology</span><h4>Postoperative EEG and seizure outcome in temporal lobe epilepsy surgery</h4><p>Di Gennaro G, et al. Clin Neurophysiol. 2004;115(5):1212–1219.</p><a href="https://doi.org/10.1016/j.clinph.2003.12.008" rel="noopener" target="_blank">DOI: 10.1016/j.clinph.2003.12.008 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2005 · Journal of Neurology, Neurosurgery &amp; Psychiatry</span><h4>Temporal lobe epilepsy surgery: different surgical strategies after a non-invasive diagnostic protocol</h4><p>Quarato PP, et al. J Neurol Neurosurg Psychiatry. 2005;76(6):815–824.</p><a href="https://doi.org/10.1136/jnnp.2004.044016" rel="noopener" target="_blank">DOI: 10.1136/jnnp.2004.044016 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2005 · PNAS</span><h4>Rundown of GABA type A receptors is a dysfunction associated with human drug-resistant mesial temporal lobe epilepsy</h4><p>Ragozzino D, et al. Proc Natl Acad Sci U S A. 2005;102(42):15219–15223.</p><a href="https://doi.org/10.1073/pnas.0507339102" rel="noopener" target="_blank">DOI: 10.1073/pnas.0507339102 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2007 · Epilepsy Research</span><h4>Changes in depression, anxiety, anger, and personality after resective surgery for drug-resistant temporal lobe epilepsy: a 2-year follow-up study</h4><p>Meldolesi GN, et al. Epilepsy Res. 2007;77(1):22–30.</p><a href="https://doi.org/10.1016/j.eplepsyres.2007.08.005" rel="noopener" target="_blank">DOI: 10.1016/j.eplepsyres.2007.08.005 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2015 · Seizure</span><h4>Temporal pole abnormalities in temporal lobe epilepsy with hippocampal sclerosis: clinical significance and seizure outcome after surgery</h4><p>Di Gennaro G, et al. Seizure. 2015;32:84–91.</p><a href="https://doi.org/10.1016/j.seizure.2015.09.016" rel="noopener" target="_blank">DOI: 10.1016/j.seizure.2015.09.016 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2017 · Acta Neurochirurgica Supplement</span><h4>Vagal nerve stimulation for drug-resistant epilepsy: adverse events and outcome in a series of patients with long-term follow-up</h4><p>Morace R, et al. Acta Neurochir Suppl. 2017;124:49–52.</p><a href="https://doi.org/10.1007/978-3-319-39546-3_8" rel="noopener" target="_blank">DOI: 10.1007/978-3-319-39546-3_8 ↗</a></article>
+<section class="pub-group"><h3 data-i18n="pub_group1">Epilettologia clinica, neurofisiologia e chirurgia</h3><div class="pub-list">
+<article class="pub"><div class="pub-year">2003</div><div class="pub-main"><h4>Localizing significance of temporal intermittent rhythmic delta activity (TIRDA) in drug-resistant focal epilepsy</h4><p>Di Gennaro G, et al. Clin Neurophysiol. 2003;114(1):70–78.</p></div><div class="pub-side"><span>Clinical Neurophysiology</span><a href="https://doi.org/10.1016/S1388-2457(02)00332-2" rel="noopener" target="_blank">DOI: 10.1016/S1388-2457(02)00332-2 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2004</div><div class="pub-main"><h4>Ictal heart rate increase precedes EEG discharge in drug-resistant mesial temporal lobe seizures</h4><p>Di Gennaro G, et al. Clin Neurophysiol. 2004;115(5):1169–1177.</p></div><div class="pub-side"><span>Clinical Neurophysiology</span><a href="https://doi.org/10.1016/j.clinph.2003.12.016" rel="noopener" target="_blank">DOI: 10.1016/j.clinph.2003.12.016 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2004</div><div class="pub-main"><h4>Postoperative EEG and seizure outcome in temporal lobe epilepsy surgery</h4><p>Di Gennaro G, et al. Clin Neurophysiol. 2004;115(5):1212–1219.</p></div><div class="pub-side"><span>Clinical Neurophysiology</span><a href="https://doi.org/10.1016/j.clinph.2003.12.008" rel="noopener" target="_blank">DOI: 10.1016/j.clinph.2003.12.008 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2005</div><div class="pub-main"><h4>Temporal lobe epilepsy surgery: different surgical strategies after a non-invasive diagnostic protocol</h4><p>Quarato PP, et al. J Neurol Neurosurg Psychiatry. 2005;76(6):815–824.</p></div><div class="pub-side"><span>Journal of Neurology, Neurosurgery &amp; Psychiatry</span><a href="https://doi.org/10.1136/jnnp.2004.044016" rel="noopener" target="_blank">DOI: 10.1136/jnnp.2004.044016 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2005</div><div class="pub-main"><h4>Rundown of GABA type A receptors is a dysfunction associated with human drug-resistant mesial temporal lobe epilepsy</h4><p>Ragozzino D, et al. Proc Natl Acad Sci U S A. 2005;102(42):15219–15223.</p></div><div class="pub-side"><span>PNAS</span><a href="https://doi.org/10.1073/pnas.0507339102" rel="noopener" target="_blank">DOI: 10.1073/pnas.0507339102 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2007</div><div class="pub-main"><h4>Changes in depression, anxiety, anger, and personality after resective surgery for drug-resistant temporal lobe epilepsy: a 2-year follow-up study</h4><p>Meldolesi GN, et al. Epilepsy Res. 2007;77(1):22–30.</p></div><div class="pub-side"><span>Epilepsy Research</span><a href="https://doi.org/10.1016/j.eplepsyres.2007.08.005" rel="noopener" target="_blank">DOI: 10.1016/j.eplepsyres.2007.08.005 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2015</div><div class="pub-main"><h4>Temporal pole abnormalities in temporal lobe epilepsy with hippocampal sclerosis: clinical significance and seizure outcome after surgery</h4><p>Di Gennaro G, et al. Seizure. 2015;32:84–91.</p></div><div class="pub-side"><span>Seizure</span><a href="https://doi.org/10.1016/j.seizure.2015.09.016" rel="noopener" target="_blank">DOI: 10.1016/j.seizure.2015.09.016 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2017</div><div class="pub-main"><h4>Vagal nerve stimulation for drug-resistant epilepsy: adverse events and outcome in a series of patients with long-term follow-up</h4><p>Morace R, et al. Acta Neurochir Suppl. 2017;124:49–52.</p></div><div class="pub-side"><span>Acta Neurochirurgica Supplement</span><a href="https://doi.org/10.1007/978-3-319-39546-3_8" rel="noopener" target="_blank">DOI: 10.1007/978-3-319-39546-3_8 ↗</a></div></article>
 </div></section>
-<section class="pub-group"><h3 data-i18n="pub_group2">Studi clinici, collaborazioni e sindromi complesse</h3><div class="pub-grid">
-<article class="pub-card"><span class="pub-year">2024 · Epilepsia Open</span><h4>Italian report on RARE epilepsies (i-RARE): a consensus on multidisciplinarity</h4><p>Riva A, Coppola A, Bisulli F, et al.; Di Gennaro G, et al. Epilepsia Open. 2024;9(5):1857–1867.</p><a href="https://doi.org/10.1002/epi4.13020" rel="noopener" target="_blank">DOI: 10.1002/epi4.13020 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2024 · Epilepsia Open</span><h4>Long-term outcomes and adaptive behavior in adult patients with Lennox-Gastaut syndrome</h4><p>Cerulli Irelli E, et al. Epilepsia Open. 2024;9(5):1881–1890.</p><a href="https://doi.org/10.1002/epi4.13024" rel="noopener" target="_blank">DOI: 10.1002/epi4.13024 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2024 · Neurology and Therapy</span><h4>Presurgical use of cenobamate for adult and pediatric patients referred for epilepsy surgery: expert panel recommendations</h4><p>Laxer KD, et al.; Di Gennaro G, et al. Neurol Ther. 2024;13(5):1337–1348.</p><a href="https://doi.org/10.1007/s40120-024-00651-4" rel="noopener" target="_blank">DOI: 10.1007/s40120-024-00651-4 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Drugs in R&amp;D</span><h4>Optimizing drug-resistant epilepsy management: cenobamate’s role in the surgery/neuromodulation pathway</h4><p>Di Gennaro G, et al. Drugs R D. 2026;26(2):197–201.</p><a href="https://doi.org/10.1007/s40268-026-00548-7" rel="noopener" target="_blank">DOI: 10.1007/s40268-026-00548-7 ↗</a></article>
+<section class="pub-group"><h3 data-i18n="pub_group2">Studi clinici, collaborazioni e sindromi complesse</h3><div class="pub-list">
+<article class="pub"><div class="pub-year">2024</div><div class="pub-main"><h4>Italian report on RARE epilepsies (i-RARE): a consensus on multidisciplinarity</h4><p>Riva A, Coppola A, Bisulli F, et al.; Di Gennaro G, et al. Epilepsia Open. 2024;9(5):1857–1867.</p></div><div class="pub-side"><span>Epilepsia Open</span><a href="https://doi.org/10.1002/epi4.13020" rel="noopener" target="_blank">DOI: 10.1002/epi4.13020 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2024</div><div class="pub-main"><h4>Long-term outcomes and adaptive behavior in adult patients with Lennox-Gastaut syndrome</h4><p>Cerulli Irelli E, et al. Epilepsia Open. 2024;9(5):1881–1890.</p></div><div class="pub-side"><span>Epilepsia Open</span><a href="https://doi.org/10.1002/epi4.13024" rel="noopener" target="_blank">DOI: 10.1002/epi4.13024 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2024</div><div class="pub-main"><h4>Presurgical use of cenobamate for adult and pediatric patients referred for epilepsy surgery: expert panel recommendations</h4><p>Laxer KD, et al.; Di Gennaro G, et al. Neurol Ther. 2024;13(5):1337–1348.</p></div><div class="pub-side"><span>Neurology and Therapy</span><a href="https://doi.org/10.1007/s40120-024-00651-4" rel="noopener" target="_blank">DOI: 10.1007/s40120-024-00651-4 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Optimizing drug-resistant epilepsy management: cenobamate’s role in the surgery/neuromodulation pathway</h4><p>Di Gennaro G, et al. Drugs R D. 2026;26(2):197–201.</p></div><div class="pub-side"><span>Drugs in R&amp;D</span><a href="https://doi.org/10.1007/s40268-026-00548-7" rel="noopener" target="_blank">DOI: 10.1007/s40268-026-00548-7 ↗</a></div></article>
 </div></section>
-<section class="pub-group"><h3 data-i18n="pub_group3">Epilessia, esperienza umana e dimensioni della cura</h3><div class="pub-grid">
-<article class="pub-card"><span class="pub-year">2025 · Epilepsy &amp; Behavior</span><h4>The concept of healing in epilepsy: balancing imagination and pragmatism</h4><p>Di Gennaro G, Tomasini A, Abeni D, Labate A, Di Bonaventura C. Epilepsy Behav. 2025;168:110410.</p><a href="https://doi.org/10.1016/j.yebeh.2025.110410" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2025.110410 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2025 · Epilepsy &amp; Behavior</span><h4>SUDEP: the boundary between risk, care, and uncertainty in epilepsy</h4><p>Di Gennaro G, et al. Epilepsy Behav. 2025;172:110621.</p><a href="https://doi.org/10.1016/j.yebeh.2025.110621" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2025.110621 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Epilepsy &amp; Behavior</span><h4>Rethinking epilepsy stigma: the uncanny, the emotional, and the structural</h4><p>Di Gennaro G, Grammaldo LG, Tomasini A. Epilepsy Behav. 2026;174:110762.</p><a href="https://doi.org/10.1016/j.yebeh.2025.110762" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2025.110762 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Epilepsy &amp; Behavior</span><h4>Stigma as social comorbidity in epilepsy</h4><p>Tomasini A, Salamone EM, Grammaldo LG, D’Aniello A, Di Gennaro G. Epilepsy Behav. 2026;180:111025.</p><a href="https://doi.org/10.1016/j.yebeh.2026.111025" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2026.111025 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Epilepsia Open</span><h4>Beyond seizures: a multidimensional approach to non-seizure issues in Lennox-Gastaut syndrome. Insights from Italian experts</h4><p>Di Gennaro G, Battaglia DI, Bonanni P, et al. Epilepsia Open. 2026;11(4):1075–1094.</p><a href="https://doi.org/10.1002/epi4.70290" rel="noopener" target="_blank">DOI: 10.1002/epi4.70290 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Epilepsy &amp; Behavior</span><h4>Epilepsy and the weight of words</h4><p>Di Gennaro G, Ciullo I, D’Aniello A, et al. Epilepsy Behav. 2026;182:111096.</p><a href="https://doi.org/10.1016/j.yebeh.2026.111096" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2026.111096 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Neurological Sciences</span><h4>Beyond seizure control: capability and human flourishing as the next horizon in epilepsy care</h4><p>Di Gennaro G, Tomasini A. Neurol Sci. 2026;47(5):451.</p><a href="https://doi.org/10.1007/s10072-026-09027-y" rel="noopener" target="_blank">DOI: 10.1007/s10072-026-09027-y ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Frontiers in Psychology</span><h4>Epilepsy and multidimensional time: a phenomenological and neurocognitive perspective inspired by theoretical physics</h4><p>Di Gennaro G, Tomasini A, Salamone EM. Front Psychol. 2026;17:1884775.</p><a href="https://doi.org/10.3389/fpsyg.2026.1884775" rel="noopener" target="_blank">DOI: 10.3389/fpsyg.2026.1884775 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Epilepsy &amp; Behavior · Online ahead of print</span><h4>The trace of a diagnosis: diagnostic repair after misdiagnosis in epilepsy</h4><p>Di Gennaro G, Tomasini A. Epilepsy Behav. 2026 Dec 13:111426.</p><a href="https://doi.org/10.1016/j.yebeh.2026.111426" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2026.111426 ↗</a></article>
-<article class="pub-card"><span class="pub-year">2026 · Epilepsia · Online ahead of print</span><h4>When is Lennox-Gastaut syndrome diagnosed? The temporal logic of a longitudinal diagnosis</h4><p>Di Gennaro G. Epilepsia. 2026 Nov 16.</p><a href="https://doi.org/10.1002/epi.70596" rel="noopener" target="_blank">DOI: 10.1002/epi.70596 ↗</a></article>
+<section class="pub-group"><h3 data-i18n="pub_group3">Epilessia, esperienza umana e dimensioni della cura</h3><div class="pub-list">
+<article class="pub"><div class="pub-year">2025</div><div class="pub-main"><h4>The concept of healing in epilepsy: balancing imagination and pragmatism</h4><p>Di Gennaro G, Tomasini A, Abeni D, Labate A, Di Bonaventura C. Epilepsy Behav. 2025;168:110410.</p></div><div class="pub-side"><span>Epilepsy &amp; Behavior</span><a href="https://doi.org/10.1016/j.yebeh.2025.110410" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2025.110410 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2025</div><div class="pub-main"><h4>SUDEP: the boundary between risk, care, and uncertainty in epilepsy</h4><p>Di Gennaro G, et al. Epilepsy Behav. 2025;172:110621.</p></div><div class="pub-side"><span>Epilepsy &amp; Behavior</span><a href="https://doi.org/10.1016/j.yebeh.2025.110621" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2025.110621 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Rethinking epilepsy stigma: the uncanny, the emotional, and the structural</h4><p>Di Gennaro G, Grammaldo LG, Tomasini A. Epilepsy Behav. 2026;174:110762.</p></div><div class="pub-side"><span>Epilepsy &amp; Behavior</span><a href="https://doi.org/10.1016/j.yebeh.2025.110762" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2025.110762 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Stigma as social comorbidity in epilepsy</h4><p>Tomasini A, Salamone EM, Grammaldo LG, D’Aniello A, Di Gennaro G. Epilepsy Behav. 2026;180:111025.</p></div><div class="pub-side"><span>Epilepsy &amp; Behavior</span><a href="https://doi.org/10.1016/j.yebeh.2026.111025" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2026.111025 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Beyond seizures: a multidimensional approach to non-seizure issues in Lennox-Gastaut syndrome. Insights from Italian experts</h4><p>Di Gennaro G, Battaglia DI, Bonanni P, et al. Epilepsia Open. 2026;11(4):1075–1094.</p></div><div class="pub-side"><span>Epilepsia Open</span><a href="https://doi.org/10.1002/epi4.70290" rel="noopener" target="_blank">DOI: 10.1002/epi4.70290 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Epilepsy and the weight of words</h4><p>Di Gennaro G, Ciullo I, D’Aniello A, et al. Epilepsy Behav. 2026;182:111096.</p></div><div class="pub-side"><span>Epilepsy &amp; Behavior</span><a href="https://doi.org/10.1016/j.yebeh.2026.111096" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2026.111096 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Beyond seizure control: capability and human flourishing as the next horizon in epilepsy care</h4><p>Di Gennaro G, Tomasini A. Neurol Sci. 2026;47(5):451.</p></div><div class="pub-side"><span>Neurological Sciences</span><a href="https://doi.org/10.1007/s10072-026-09027-y" rel="noopener" target="_blank">DOI: 10.1007/s10072-026-09027-y ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>Epilepsy and multidimensional time: a phenomenological and neurocognitive perspective inspired by theoretical physics</h4><p>Di Gennaro G, Tomasini A, Salamone EM. Front Psychol. 2026;17:1884775.</p></div><div class="pub-side"><span>Frontiers in Psychology</span><a href="https://doi.org/10.3389/fpsyg.2026.1884775" rel="noopener" target="_blank">DOI: 10.3389/fpsyg.2026.1884775 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>The trace of a diagnosis: diagnostic repair after misdiagnosis in epilepsy</h4><p>Di Gennaro G, Tomasini A. Epilepsy Behav. 2026 Dec 13:111426.</p></div><div class="pub-side"><span>Epilepsy &amp; Behavior · Online ahead of print</span><a href="https://doi.org/10.1016/j.yebeh.2026.111426" rel="noopener" target="_blank">DOI: 10.1016/j.yebeh.2026.111426 ↗</a></div></article>
+<article class="pub"><div class="pub-year">2026</div><div class="pub-main"><h4>When is Lennox-Gastaut syndrome diagnosed? The temporal logic of a longitudinal diagnosis</h4><p>Di Gennaro G. Epilepsia. 2026 Nov 16.</p></div><div class="pub-side"><span>Epilepsia · Online ahead of print</span><a href="https://doi.org/10.1002/epi.70596" rel="noopener" target="_blank">DOI: 10.1002/epi.70596 ↗</a></div></article>
 </div></section>
 </div>
 <div class="profiles"><a href="https://orcid.org/0000-0003-3446-0788" rel="noopener" target="_blank">ORCID 0000-0003-3446-0788 ↗</a><a data-i18n="scopus_link" href="https://www.scopus.com/authid/detail.uri?authorId=7005055979" rel="noopener" target="_blank">ID autore Scopus ↗</a></div>
@@ -373,21 +431,21 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
 <!-- ==================== DIDATTICA ==================== -->
 <section class="view" id="didattica">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="teaching_detail_kicker">La didattica</div><h2 class="view-title" tabindex="-1" data-i18n="teaching_detail_title">Trasmettere conoscenze.<br>Coltivare domande.</h2></div><p class="intro" data-i18n="teaching_detail_intro">L’insegnamento come luogo d’incontro tra rigore scientifico, curiosità intellettuale e comprensione della mente.</p></div></div>
-<div class="block"><div class="shell"><div class="prose"><p data-i18n="teaching_p1">Svolgo attività didattica come Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies, nell’ambito del percorso universitario in Scienze Cognitive e Studi sulla Mente.</p><p data-i18n="teaching_p2">Nel mio insegnamento cerco di mettere in dialogo la prospettiva neurologica e quella delle scienze cognitive: il cervello come sistema biologico, i processi attraverso cui si costruiscono percezione, memoria e consapevolezza, e le questioni che emergono quando si affronta lo studio della coscienza e dell’esperienza soggettiva.</p><p data-i18n="teaching_p3">Accanto ai fondamenti della neurologia e delle neuroscienze, propongo temi che consentono di attraversare i confini disciplinari, dalle principali teorie della coscienza alle ricadute cliniche dei disturbi neurologici, fino al rapporto tra attività cerebrale, mente e comportamento.</p><p data-i18n="teaching_p4">Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.</p></div></div></div>
+<div class="block"><div class="shell"><div class="essay"><p data-i18n="teaching_p1">Svolgo attività didattica come Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies, nell’ambito del percorso universitario in Scienze Cognitive e Studi sulla Mente.</p><p data-i18n="teaching_p2">Nel mio insegnamento cerco di mettere in dialogo la prospettiva neurologica e quella delle scienze cognitive: il cervello come sistema biologico, i processi attraverso cui si costruiscono percezione, memoria e consapevolezza, e le questioni che emergono quando si affronta lo studio della coscienza e dell’esperienza soggettiva.</p><p data-i18n="teaching_p3">Accanto ai fondamenti della neurologia e delle neuroscienze, propongo temi che consentono di attraversare i confini disciplinari, dalle principali teorie della coscienza alle ricadute cliniche dei disturbi neurologici, fino al rapporto tra attività cerebrale, mente e comportamento.</p><p data-i18n="teaching_p4">Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.</p></div></div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="library_kicker">Biblioteca didattica aperta</div><h3 data-i18n="library_title">Idee, concetti<br>e materiali per apprendere.</h3></div><p class="intro" data-i18n="library_intro">Uno spazio pubblico di apprendimento per studenti e lettori interessati alla neurologia, alle scienze cognitive e alle neuroscienze.</p></div>
-<div class="prose" style="margin-bottom:48px"><p data-i18n="library_text">L’attività didattica rappresenta per me un’occasione per esplorare il rapporto tra conoscenza neurologica, neuroscienze cognitive e comprensione della mente. Nei miei insegnamenti affronto il cervello come sistema biologico e, al tempo stesso, come fondamento dei processi percettivi, cognitivi e dell’esperienza cosciente. Cerco di mettere in dialogo dati scientifici, modelli teorici e prospettive filosofiche, favorendo negli studenti una comprensione critica dei temi affrontati. In questa sezione raccolgo materiali didattici, dispense, presentazioni e letture di approfondimento destinati agli studenti e a chiunque sia interessato allo studio del cervello e della mente.</p></div>
-<div class="grid three">
-<article class="card"><div class="kicker" data-i18n="area1_label">01 · Area disciplinare</div><h4 data-i18n="area1_title">Neurologia e neuroscienze</h4><p data-i18n="area1_text">Un percorso attraverso l’organizzazione e il funzionamento del sistema nervoso, dalle basi neurobiologiche ai principali processi neurologici. Particolare attenzione è dedicata ai rapporti tra attività cerebrale, funzioni cognitive e manifestazioni cliniche.</p></article>
-<article class="card"><div class="kicker" data-i18n="area2_label">02 · Area disciplinare</div><h4 data-i18n="area2_title">Scienze cognitive</h4><p data-i18n="area2_text">Lo studio dei processi attraverso i quali costruiamo la nostra esperienza del mondo: percezione, attenzione, memoria, linguaggio e funzioni esecutive. Un ambito nel quale le neuroscienze dialogano con la psicologia cognitiva e le scienze della mente.</p></article>
-<article class="card"><div class="kicker" data-i18n="area3_label">03 · Area disciplinare</div><h4 data-i18n="area3_title">Coscienza e filosofia della mente</h4><p data-i18n="area3_text">Un approfondimento sui rapporti tra cervello, mente ed esperienza soggettiva. Le principali teorie della coscienza e i problemi dell’identità personale, della soggettività e del rapporto mente-corpo sono affrontati attraverso il confronto tra neuroscienze e filosofia.</p></article>
+<div class="essay single compact"><p data-i18n="library_text">L’attività didattica rappresenta per me un’occasione per esplorare il rapporto tra conoscenza neurologica, neuroscienze cognitive e comprensione della mente. Nei miei insegnamenti affronto il cervello come sistema biologico e, al tempo stesso, come fondamento dei processi percettivi, cognitivi e dell’esperienza cosciente. Cerco di mettere in dialogo dati scientifici, modelli teorici e prospettive filosofiche, favorendo negli studenti una comprensione critica dei temi affrontati. In questa sezione raccolgo materiali didattici, dispense, presentazioni e letture di approfondimento destinati agli studenti e a chiunque sia interessato allo studio del cervello e della mente.</p></div>
+<div class="columns three">
+<article class="column"><div class="kicker" data-i18n="area1_label">01 · Area disciplinare</div><h4 data-i18n="area1_title">Neurologia e neuroscienze</h4><p data-i18n="area1_text">Un percorso attraverso l’organizzazione e il funzionamento del sistema nervoso, dalle basi neurobiologiche ai principali processi neurologici. Particolare attenzione è dedicata ai rapporti tra attività cerebrale, funzioni cognitive e manifestazioni cliniche.</p></article>
+<article class="column"><div class="kicker" data-i18n="area2_label">02 · Area disciplinare</div><h4 data-i18n="area2_title">Scienze cognitive</h4><p data-i18n="area2_text">Lo studio dei processi attraverso i quali costruiamo la nostra esperienza del mondo: percezione, attenzione, memoria, linguaggio e funzioni esecutive. Un ambito nel quale le neuroscienze dialogano con la psicologia cognitiva e le scienze della mente.</p></article>
+<article class="column"><div class="kicker" data-i18n="area3_label">03 · Area disciplinare</div><h4 data-i18n="area3_title">Coscienza e filosofia della mente</h4><p data-i18n="area3_text">Un approfondimento sui rapporti tra cervello, mente ed esperienza soggettiva. Le principali teorie della coscienza e i problemi dell’identità personale, della soggettività e del rapporto mente-corpo sono affrontati attraverso il confronto tra neuroscienze e filosofia.</p></article>
 </div>
 </div></div>
 <div class="block"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="resources_kicker">Conoscenza aperta</div><h3 data-i18n="resources_title">Materiali didattici<br>accessibili a tutti.</h3></div><p class="intro" data-i18n="resources_intro">Uno spazio destinato a ospitare dispense, slide e risorse introduttive per studenti e lettori interessati a neurologia, scienze cognitive e neuroscienze.</p></div>
-<div class="prose" style="margin-bottom:40px"><p data-i18n="materials_text">Una raccolta di dispense, presentazioni e letture di approfondimento a supporto degli insegnamenti. Materiali pensati per accompagnare lo studio individuale e favorire una comprensione critica degli argomenti trattati.</p></div>
+<div class="essay single compact"><p data-i18n="materials_text">Una raccolta di dispense, presentazioni e letture di approfondimento a supporto degli insegnamenti. Materiali pensati per accompagnare lo studio individuale e favorire una comprensione critica degli argomenti trattati.</p></div>
 <!-- I materiali arrivano da didattica.json e si modificano dal CMS -->
-<div class="grid catalog" id="didattica-materiali"></div>
+<div class="catalog" id="didattica-materiali"></div>
 <p class="catalog-note" data-i18n="library_note">I materiali sono consultabili e scaricabili liberamente; la raccolta viene aggiornata progressivamente.</p>
 <div class="resource-note"><div class="mark" aria-hidden="true">↗</div><div><h4 data-i18n="resources_card_title">Risorse didattiche pubbliche</h4><p data-i18n="resources_card_text">Dispense, tracce e articoli in PDF. Le presentazioni originali saranno aggiunte progressivamente.</p></div><span class="kicker" data-i18n="resources_status">ACCESSO LIBERO</span></div>
 </div></div>
@@ -396,7 +454,7 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
 <!-- ==================== PROSPETTIVE ==================== -->
 <section class="view" id="perspectives">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="perspectives_kicker">Oltre la cornice clinica</div><h2 class="view-title" tabindex="-1" data-i18n="perspectives_title">Il cervello è biologico.<br>L’esperienza è umana.</h2></div><p class="intro" data-i18n="perspectives_intro">Saggi e riflessioni su epilessia, coscienza, libertà, identità, cura e significato sociale della malattia: un luogo in cui l’osservazione clinica dialoga con la filosofia e le scienze umane.</p></div></div>
-<div class="block"><div class="shell"><div class="prose"><p data-i18n="perspectives_text">La neurologia descrive i processi del cervello; la riflessione cerca di comprendere ciò che quei processi significano nell’esperienza di una persona. In questo spazio propongo considerazioni sull’epilessia e sulla coscienza, sul rapporto tra mente e corpo, sulla libertà, sull’identità e sullo stigma. Sono temi che attraversano la pratica clinica e la ricerca, ma che richiedono anche il dialogo con la filosofia e le scienze umane. Perché una malattia neurologica non modifica soltanto una funzione: può incidere sul modo in cui abitiamo il mondo, costruiamo relazioni e immaginiamo le nostre possibilità.</p></div></div></div>
+<div class="block"><div class="shell"><div class="essay single"><p data-i18n="perspectives_text">La neurologia descrive i processi del cervello; la riflessione cerca di comprendere ciò che quei processi significano nell’esperienza di una persona. In questo spazio propongo considerazioni sull’epilessia e sulla coscienza, sul rapporto tra mente e corpo, sulla libertà, sull’identità e sullo stigma. Sono temi che attraversano la pratica clinica e la ricerca, ma che richiedono anche il dialogo con la filosofia e le scienze umane. Perché una malattia neurologica non modifica soltanto una funzione: può incidere sul modo in cui abitiamo il mondo, costruiamo relazioni e immaginiamo le nostre possibilità.</p></div></div></div>
 <div class="quote"><div class="shell"><blockquote data-i18n="quote">«L’epilessia non coincide con le crisi. È anche un’esperienza che tocca <span>identità, relazioni e possibilità.</span>»</blockquote><div class="kicker attribution" data-i18n="quote_note">Una prospettiva che orienta il lavoro clinico e scientifico</div></div></div>
 </section>
 
@@ -404,11 +462,11 @@ a.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16
 <section class="view" id="contact">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="nav_contact">Contatti</div><h2 class="view-title" tabindex="-1">Giancarlo Di Gennaro</h2></div><p class="intro"><span data-i18n="footer_role">Neurologo · Epilettologo · Docente universitario</span><br>IRCCS NEUROMED · UniNEUROMED</p></div></div>
 <div class="block"><div class="shell">
-<div class="grid two contact-grid">
-<div class="card"><div class="kicker" data-i18n="contact_email">Email</div><div class="contact-value"><a href="mailto:gdigennaro@neuromed.it">gdigennaro@neuromed.it</a></div></div>
-<div class="card"><div class="kicker" data-i18n="contact_phone">Telefono</div><div class="contact-value"><a href="tel:+390865929528">0865 929528</a></div></div>
-<div class="card"><div class="kicker" data-i18n="contact_clinical">Sede clinica · IRCCS Neuromed</div><div class="contact-value">Via Atinense, 18<br>86077 Pozzilli (IS)</div></div>
-<div class="card"><div class="kicker" data-i18n="contact_university">Sede universitaria · UniNEUROMED</div><div class="contact-value">Viale dell’Elettronica, 1<br>86077 Pozzilli (IS)</div></div>
+<div class="contact-list">
+<div class="contact-row"><div class="kicker" data-i18n="contact_email">Email</div><div class="contact-value"><a href="mailto:gdigennaro@neuromed.it">gdigennaro@neuromed.it</a></div></div>
+<div class="contact-row"><div class="kicker" data-i18n="contact_phone">Telefono</div><div class="contact-value"><a href="tel:+390865929528">0865 929528</a></div></div>
+<div class="contact-row"><div class="kicker" data-i18n="contact_clinical">Sede clinica · IRCCS Neuromed</div><div class="contact-value">Via Atinense, 18<br>86077 Pozzilli (IS)</div></div>
+<div class="contact-row"><div class="kicker" data-i18n="contact_university">Sede universitaria · UniNEUROMED</div><div class="contact-value">Viale dell’Elettronica, 1<br>86077 Pozzilli (IS)</div></div>
 </div>
 <div class="legal"><span>© <span id="year">2026</span> Giancarlo Di Gennaro</span><span data-i18n="footer_note">Sito accademico personale · Contenuti selezionati</span></div>
 </div></div>
@@ -553,6 +611,8 @@ const translations={
     materials_text: "Una raccolta di dispense, presentazioni e letture di approfondimento a supporto degli insegnamenti. Materiali pensati per accompagnare lo studio individuale e favorire una comprensione critica degli argomenti trattati.",
     material_open: "Apri il documento ↗",
     menu: "Menu",
+    previous: "Sezione precedente",
+    next: "Sezione successiva",
     scopus_link: "ID autore Scopus ↗",
     brand_note: "Neurologia · Epilessia · Neuroscienze",
     hero_signature: "Giancarlo Di Gennaro <span>—</span> Neurologia &amp; Neuroscienze",
@@ -693,6 +753,8 @@ const translations={
     materials_text: "A collection of lecture notes, presentations and further reading that supports the courses. The materials are designed to accompany individual study and encourage a critical understanding of the topics covered.",
     material_open: "Open document ↗",
     menu: "Menu",
+    previous: "Previous section",
+    next: "Next section",
     scopus_link: "Scopus Author ID ↗",
     brand_note: "Neurology · Epilepsy · Neuroscience",
     hero_signature: "Giancarlo Di Gennaro <span>—</span> Neurology &amp; Neuroscience",
@@ -740,8 +802,10 @@ function updateLabels(){
   menuLinks.forEach(a=>a===link?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.querySelectorAll('.pager a').forEach(a=>{
     const name=menuLinks.find(m=>m.hash===a.hash).textContent;
-    a.textContent=a.dataset.dir==='prev'?`← ${name}`:`${name} →`;
+    const text=translations[language];
+    a.innerHTML=a.dataset.dir==='prev'?`<small>${text.previous}</small><b>← ${name}</b>`:`<small>${text.next}</small><b>${name} →</b>`;
   });
+  menuLinks.forEach(a=>document.querySelector(`${a.hash} .view-head`).dataset.initial=a.textContent.trim()[0]);
 }
 function closeMenu(){$('menu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');}
 function showView(moveFocus){
@@ -774,11 +838,10 @@ let materials=null;
 function renderMaterials(){
   if(!materials)return;
   $('didattica-materiali').innerHTML=materials.filter(m=>m&&m.file).map(m=>`
-<a class="card" href="${escapeHtml(m.file)}" target="_blank" rel="noopener">
-<div class="kicker">${escapeHtml(m.area)}</div>
-<h4>${escapeHtml(m.titolo)}</h4>
+<a class="book" href="${escapeHtml(m.file)}" target="_blank" rel="noopener">
+<div class="cover"><div class="kicker">${escapeHtml(m.area)}</div><h4>${escapeHtml(m.titolo)}</h4><span class="format">${escapeHtml(m.file.split('.').pop().toUpperCase())}</span></div>
 <p>${escapeHtml(m.descrizione)}</p>
-<span class="open">${translations[language].material_open}</span>
+<span class="textlink">${translations[language].material_open}</span>
 </a>`).join('');
 }
 
