@@ -1,13 +1,16 @@
 {
   "foto": [
     {
-      "immagine": "/materiali/foto1.jpeg"
+      "immagine": "/materiali/foto1.jpeg",
+      "didascalia": "Atene, Acropoli"
     },
     {
-      "immagine": "/materiali/img_7544.heic"
+      "immagine": "/materiali/img_7544.heic",
+      "didascalia": "Islanda, Cascata"
     },
     {
-      "immagine": "/materiali/img_7551.heic"
+      "immagine": "/materiali/img_7551.heic",
+      "didascalia": "Islanda, Laghetto"
     },
     {
       "immagine": "/materiali/img_7552.heic"
