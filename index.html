@@ -239,6 +239,16 @@ em{font-weight:inherit}
 .photo-card img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .photo-card:hover img{transform:scale(1.035)}
 .photo-card small{display:block;margin-top:13px;font:italic 15px/1.5 var(--serif);color:#46545a}
+/* Foto della Gallery nelle pagine: piccole, in tono seppia, a destra del testo */
+.small-photo{width:240px;margin:0}
+.small-photo img{display:block;width:100%;height:auto}
+.small-photo figcaption{margin-top:10px;font:italic 14px/1.5 var(--serif);color:#6f5733}
+.with-photo{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px clamp(40px,6vw,84px);align-items:start}
+@media(min-width:851px){
+  .lead-photo{position:relative}
+  .lead-photo .small-photo{position:absolute;right:0;top:8px}
+  .lead-photo .essay>p:first-child,.lead-photo .essay>.paragraphs:first-child>p:first-child{max-width:min(820px,calc(100% - 290px));min-height:266px}
+}
 .photos-empty{padding:52px 0;border-top:1px solid #cbbfa9;border-bottom:1px solid #cbbfa9;text-align:center;font:italic 21px/1.5 var(--serif);color:#6f5733}
 .photos:not(:empty)+.photos-empty{display:none}
 .lightbox{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(15,26,30,.97);color:var(--cream)}
@@ -309,6 +319,8 @@ em{font-weight:inherit}
   .quote{padding:72px 0}
   .essay{columns:auto}
   .photos{columns:2;column-gap:20px}
+  .with-photo{grid-template-columns:1fr}
+  .lead-photo .small-photo{margin-bottom:34px}
   .columns.three{grid-template-columns:1fr}
   .pub{grid-template-columns:68px minmax(0,1fr);gap:12px 20px}
   .pub-side{grid-column:2;gap:6px;padding-top:4px}
@@ -380,7 +392,9 @@ em{font-weight:inherit}
 <!-- ==================== PROFILO ==================== -->
 <section class="view" id="profile">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="profile_kicker">La medicina e il pensiero</div><h2 class="view-title" tabindex="-1" data-i18n="profile_title">Medicina, ricerca<br>e mente umana.</h2></div></div></div>
-<div class="block"><div class="shell"><div class="essay">
+<div class="block"><div class="shell lead-photo">
+<figure class="small-photo" data-photo="/materiali/img_7551.jpg"><img src="/foto/islanda-lago.jpg" width="960" height="720" alt="" loading="lazy"><figcaption></figcaption></figure>
+<div class="essay">
 <div class="paragraphs" data-i18n="profile_copy" data-paragraphs><p>Sono un neurologo epilettologo. Da oltre venticinque anni mi occupo dello studio, della diagnosi e del trattamento delle epilessie, con particolare attenzione alle forme farmacoresistenti, alla chirurgia dell'epilessia e alle strategie terapeutiche innovative, tra cui la neurostimolazione vagale.</p>
 <p>Svolgo la mia attività clinica e scientifica presso l'IRCCS Neuromed di Pozzilli, dove dirigo il Centro per lo Studio e la Cura dell'Epilessia. Da settembre 2026 sono Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies.</p>
 <p>La mia attività di ricerca si è sviluppata intorno alle diverse dimensioni dell'epilessia: quella biologica ed elettroclinica, quella cognitiva e quella psicologica e sociale. Nel tempo, l'interesse per la pratica neurologica si è esteso allo studio della coscienza, dell'identità personale, della libertà e dello stigma, temi nei quali le neuroscienze incontrano la filosofia e le scienze umane.</p>
@@ -478,7 +492,9 @@ em{font-weight:inherit}
 <!-- ==================== DIDATTICA ==================== -->
 <section class="view" id="didattica">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="teaching_detail_kicker">La didattica</div><h2 class="view-title" tabindex="-1" data-i18n="teaching_detail_title">Trasmettere conoscenze.<br>Coltivare domande.</h2></div><p class="intro" data-i18n="teaching_detail_intro">L’insegnamento come luogo d’incontro tra rigore scientifico, curiosità intellettuale e comprensione della mente.</p></div></div>
-<div class="block"><div class="shell"><div class="essay"><p data-i18n="teaching_p1">Svolgo attività didattica come Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies, nell’ambito del percorso universitario in Scienze Cognitive e Studi sulla Mente.</p><p data-i18n="teaching_p2">Nel mio insegnamento cerco di mettere in dialogo la prospettiva neurologica e quella delle scienze cognitive: il cervello come sistema biologico, i processi attraverso cui si costruiscono percezione, memoria e consapevolezza, e le questioni che emergono quando si affronta lo studio della coscienza e dell’esperienza soggettiva.</p><p data-i18n="teaching_p3">Accanto ai fondamenti della neurologia e delle neuroscienze, propongo temi che consentono di attraversare i confini disciplinari, dalle principali teorie della coscienza alle ricadute cliniche dei disturbi neurologici, fino al rapporto tra attività cerebrale, mente e comportamento.</p><p data-i18n="teaching_p4">Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.</p></div></div></div>
+<div class="block"><div class="shell lead-photo">
+<figure class="small-photo" data-photo="/materiali/img_7847.jpeg"><img src="/foto/atene-partenone.jpg" width="960" height="720" alt="" loading="lazy"><figcaption></figcaption></figure>
+<div class="essay"><p data-i18n="teaching_p1">Svolgo attività didattica come Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies, nell’ambito del percorso universitario in Scienze Cognitive e Studi sulla Mente.</p><p data-i18n="teaching_p2">Nel mio insegnamento cerco di mettere in dialogo la prospettiva neurologica e quella delle scienze cognitive: il cervello come sistema biologico, i processi attraverso cui si costruiscono percezione, memoria e consapevolezza, e le questioni che emergono quando si affronta lo studio della coscienza e dell’esperienza soggettiva.</p><p data-i18n="teaching_p3">Accanto ai fondamenti della neurologia e delle neuroscienze, propongo temi che consentono di attraversare i confini disciplinari, dalle principali teorie della coscienza alle ricadute cliniche dei disturbi neurologici, fino al rapporto tra attività cerebrale, mente e comportamento.</p><p data-i18n="teaching_p4">Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.</p></div></div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="library_kicker">Biblioteca didattica aperta</div><h3 data-i18n="library_title">Idee, concetti<br>e materiali per apprendere.</h3></div><p class="intro" data-i18n="library_intro">Uno spazio pubblico di apprendimento per studenti e lettori interessati alla neurologia, alle scienze cognitive e alle neuroscienze.</p></div>
 <div class="essay single compact"><p data-i18n="library_text">L’attività didattica rappresenta per me un’occasione per esplorare il rapporto tra conoscenza neurologica, neuroscienze cognitive e comprensione della mente. Nei miei insegnamenti affronto il cervello come sistema biologico e, al tempo stesso, come fondamento dei processi percettivi, cognitivi e dell’esperienza cosciente. Cerco di mettere in dialogo dati scientifici, modelli teorici e prospettive filosofiche, favorendo negli studenti una comprensione critica dei temi affrontati. In questa sezione raccolgo materiali didattici, dispense, presentazioni e letture di approfondimento destinati agli studenti e a chiunque sia interessato allo studio del cervello e della mente.</p></div>
@@ -501,7 +517,9 @@ em{font-weight:inherit}
 <!-- ==================== PROSPETTIVE ==================== -->
 <section class="view" id="perspectives">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="perspectives_kicker">Oltre la cornice clinica</div><h2 class="view-title" tabindex="-1" data-i18n="perspectives_title">Il cervello è biologico.<br>L’esperienza è umana.</h2></div><p class="intro" data-i18n="perspectives_intro">Saggi e riflessioni su epilessia, coscienza, libertà, identità, cura e significato sociale della malattia: un luogo in cui l’osservazione clinica dialoga con la filosofia e le scienze umane.</p></div></div>
-<div class="block"><div class="shell"><div class="essay single"><p data-i18n="perspectives_text">La neurologia descrive i processi del cervello; la riflessione cerca di comprendere ciò che quei processi significano nell’esperienza di una persona. In questo spazio propongo considerazioni sull’epilessia e sulla coscienza, sul rapporto tra mente e corpo, sulla libertà, sull’identità e sullo stigma. Sono temi che attraversano la pratica clinica e la ricerca, ma che richiedono anche il dialogo con la filosofia e le scienze umane. Perché una malattia neurologica non modifica soltanto una funzione: può incidere sul modo in cui abitiamo il mondo, costruiamo relazioni e immaginiamo le nostre possibilità.</p></div></div></div>
+<div class="block"><div class="shell with-photo"><div class="essay single"><p data-i18n="perspectives_text">La neurologia descrive i processi del cervello; la riflessione cerca di comprendere ciò che quei processi significano nell’esperienza di una persona. In questo spazio propongo considerazioni sull’epilessia e sulla coscienza, sul rapporto tra mente e corpo, sulla libertà, sull’identità e sullo stigma. Sono temi che attraversano la pratica clinica e la ricerca, ma che richiedono anche il dialogo con la filosofia e le scienze umane. Perché una malattia neurologica non modifica soltanto una funzione: può incidere sul modo in cui abitiamo il mondo, costruiamo relazioni e immaginiamo le nostre possibilità.</p></div>
+<figure class="small-photo" data-photo="/materiali/img_7625.jpeg"><img src="/foto/islanda-spiaggia-nera.jpg" width="720" height="960" alt="" loading="lazy"><figcaption></figcaption></figure>
+</div></div>
 <div class="quote"><div class="shell"><blockquote data-i18n="quote">«L’epilessia non coincide con le crisi. È anche un’esperienza che tocca <span>identità, relazioni e possibilità.</span>»</blockquote><div class="kicker attribution" data-i18n="quote_note">Una prospettiva che orienta il lavoro clinico e scientifico</div></div></div>
 </section>
 
@@ -519,11 +537,14 @@ em{font-weight:inherit}
 <section class="view" id="contact">
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="nav_contact">Contatti</div><h2 class="view-title" tabindex="-1">Giancarlo Di Gennaro</h2></div><p class="intro"><span data-i18n="footer_role">Neurologo · Epilettologo · Docente universitario</span><br>IRCCS NEUROMED · UniNEUROMED</p></div></div>
 <div class="block"><div class="shell">
+<div class="with-photo">
 <div class="contact-list">
 <div class="contact-row"><div class="kicker" data-i18n="contact_email">Email</div><div class="contact-value"><a href="mailto:gdigennaro@neuromed.it">gdigennaro@neuromed.it</a></div></div>
 <div class="contact-row"><div class="kicker" data-i18n="contact_phone">Telefono</div><div class="contact-value"><a href="tel:+390865929528">0865 929528</a></div></div>
 <div class="contact-row"><div class="kicker" data-i18n="contact_clinical">Sede clinica · IRCCS Neuromed</div><div class="contact-value">Via Atinense, 18<br>86077 Pozzilli (IS)</div></div>
 <div class="contact-row"><div class="kicker" data-i18n="contact_university">Sede universitaria · UniNEUROMED</div><div class="contact-value">Viale dell’Elettronica, 1<br>86077 Pozzilli (IS)</div></div>
+</div>
+<figure class="small-photo" data-photo="/materiali/img_8653.jpeg"><img src="/foto/pozzilli-natale.jpg" width="733" height="960" alt="" loading="lazy"><figcaption></figcaption></figure>
 </div>
 <div class="legal"><span>© <span id="year">2026</span> Giancarlo Di Gennaro</span><span data-i18n="footer_note">Sito accademico personale · Contenuti selezionati</span></div>
 </div></div>
@@ -940,6 +961,13 @@ const caption=p=>(language==='en'&&p.didascalia_en)||p.didascalia||'';
 function renderGallery(){
   const text=translations[language];
   $('gallery-photos').innerHTML=photos.map((p,i)=>`<button type="button" class="photo-card" data-index="${i}" aria-label="${escapeHtml(text.photo_open+(caption(p)?': '+caption(p):''))}"><span><img src="${escapeHtml(p.immagine)}" alt="${escapeHtml(caption(p))}" loading="lazy"></span>${caption(p)?`<small>${escapeHtml(caption(p))}</small>`:''}</button>`).join('');
+  // le foto nelle pagine riprendono la didascalia della Gallery
+  document.querySelectorAll('[data-photo]').forEach(f=>{
+    const p=photos.find(x=>x.immagine===f.dataset.photo),label=p?caption(p):'';
+    f.querySelector('img').alt=label;
+    f.querySelector('figcaption').textContent=label;
+    f.querySelector('figcaption').hidden=!label;
+  });
   $('lightboxClose').setAttribute('aria-label',text.photo_close);
   $('lightboxPrev').setAttribute('aria-label',text.photo_previous);
   $('lightboxNext').setAttribute('aria-label',text.photo_next);
