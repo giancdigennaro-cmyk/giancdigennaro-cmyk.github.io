@@ -46,18 +46,23 @@
     },
     {
       "pagine": true,
-      "immagine": "/materiali/img_7554-3.jpg",
+      "immagine": "/materiali/img_7554.heic",
       "didascalia": "Islanda, Cavalli"
     },
     {
       "pagine": true,
-      "immagine": "/materiali/img_7585-2.jpg",
+      "immagine": "/materiali/img_7585.heic",
       "didascalia": "Islanda, Casa blu"
     },
     {
       "pagine": true,
-      "immagine": "/materiali/img_7617.jpg",
+      "immagine": "/materiali/img_7617.heic",
       "didascalia": "Islanda, Fiume"
+    },
+    {
+      "pagine": true,
+      "immagine": "/materiali/img_7657.heic",
+      "didascalia": "Islanda, Casa nel prato"
     }
   ]
 }
