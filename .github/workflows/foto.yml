@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: foto
@@ -29,8 +28,6 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow==13.0.0 pillow-heif==1.9.0
       - name: Converti e pubblica
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,7 +44,6 @@ jobs:
             fi
             git commit --quiet -m "Prepara le foto nuove: JPEG senza posizione"
             if git push --quiet origin HEAD:main; then
-              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Aggiornamento del sito non richiesto"
               exit $status
             fi
           done
