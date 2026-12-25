@@ -23,6 +23,12 @@
       "area": "Storia della neurologia",
       "descrizione": "Dall'isteria ai disturbi neurologici funzionali/dissociativi",
       "file": "/materiali/charcot-e-l-isteria.pdf"
+    },
+    {
+      "titolo": "Charcot e l'intelligenza artificiale",
+      "descrizione": "\"Vedere\" le crisi",
+      "area": "Storia della medicina",
+      "file": "/materiali/charcot-e-l-ia.pdf"
     }
   ]
 }
