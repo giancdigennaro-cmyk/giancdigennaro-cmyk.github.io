@@ -304,7 +304,7 @@ em{font-weight:inherit}
 .quote .shell:after{content:'';display:block;width:1px;height:56px;margin:36px auto 0;background:var(--gold)}
 
 /* ---------- Tablet e telefono ---------- */
-@media(max-width:1200px){
+@media(max-width:700px){
   .menu-toggle{display:block}
   .bar-actions{display:flex;gap:10px}
   .js .nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - var(--header));overflow-y:auto;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(23,38,43,.16);padding:8px 24px 18px}
@@ -313,12 +313,21 @@ em{font-weight:inherit}
   .nav a:last-child{border-bottom:0}
   .nav a:after{display:none}
 }
-@media(min-width:1201px){.bar-actions{order:3}.nav{margin-left:auto;gap:16px}.nav a{letter-spacing:.1em}}
+/* finestre medie e tablet: nome sopra, tutte le voci in riga sotto (la tendina resta solo sul telefono) */
+@media(min-width:701px) and (max-width:1140px){
+  :root{--header:114px}
+  .topbar .shell{flex-wrap:wrap;align-content:center;gap:8px 28px}
+  .nav{order:3;flex:0 0 100%;justify-content:space-between;gap:8px}
+  .nav a{padding:8px 0;letter-spacing:clamp(.04em,calc((100vw - 640px)*.004),.12em);white-space:nowrap}
+}
+@media(min-width:1141px){.bar-actions{order:3}.nav{margin-left:auto;gap:16px}.nav a{letter-spacing:.1em}}
+@media(min-width:1141px) and (max-width:1200px){.nav{gap:12px}.nav a{letter-spacing:.05em}}
 @media(max-width:850px){
   .shell{width:min(100% - 48px,1180px)}
   .hero-inner{grid-template-columns:1fr;gap:44px;padding:48px 0 52px}
   .hero-portrait{justify-self:center;width:min(300px,78%);margin:18px 0 0 12px}
   .hero-portrait:before{left:-12px;top:-12px}
+  .hero-inner:before{inset:9px}
   .view-head{padding:52px 0 46px}
   .view-head .shell,.block-head{grid-template-columns:1fr}
   .view-head .intro{padding-left:20px}
@@ -340,7 +349,6 @@ em{font-weight:inherit}
   .brand small{font-size:8px;letter-spacing:.1em}
   .lang,.menu-toggle{padding:11px 10px;letter-spacing:.08em}
   .nav{padding-left:18px;padding-right:18px}
-  .hero-inner:before{inset:9px}
   .view-head .kicker{gap:12px}
   .view-head .kicker:before{padding-right:38px;background-size:26px 1px}
   .hero h1{font-size:clamp(30px,9.22vw,40px)}
