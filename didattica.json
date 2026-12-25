@@ -17,6 +17,12 @@
       "titolo": "Tempo ed epilessia",
       "descrizione": "L'esperienza del tempo secondo un approccio fenomenologia e neurocognitivo",
       "area": "Neuroscienze cognitive"
+    },
+    {
+      "titolo": "Charcot e l'Isteria",
+      "area": "Storia della neurologia",
+      "descrizione": "Dall'isteria ai disturbi neurologici funzionali/dissociativi",
+      "file": "/materiali/charcot-e-l-isteria.pdf"
     }
   ]
 }
