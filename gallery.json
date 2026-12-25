@@ -65,9 +65,14 @@
       "didascalia": "Islanda, on the road "
     },
     {
-      "pagine": false,
+      "pagine": true,
       "immagine": "/materiali/img_7096.jpeg",
       "didascalia": "Procida, Tramonto alla Chiaiolella "
+    },
+    {
+      "pagine": false,
+      "immagine": "/materiali/img_6757.jpeg",
+      "didascalia": "Napoli, a quartiere Sanità "
     }
   ]
 }
