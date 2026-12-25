@@ -59,6 +59,12 @@
       "titolo": "La visione come costruzione della mente",
       "descrizione": "Neurofisiologia della visione 2",
       "area": "Neuroscienze cognitive"
+    },
+    {
+      "file": "/materiali/la-codifica-sensorale.pdf",
+      "titolo": "La codifica sensoriale",
+      "descrizione": "Neurofisiologia della codifica sensoriale generale",
+      "area": "Neuroscienze cognitive"
     }
   ]
 }
