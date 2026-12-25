@@ -307,7 +307,7 @@ em{font-weight:inherit}
 .quote .shell:after{content:'';display:block;width:1px;height:56px;margin:36px auto 0;background:var(--gold)}
 
 /* ---------- Tablet e telefono ---------- */
-@media(max-width:1140px){
+@media(max-width:1200px){
   .menu-toggle{display:block}
   .bar-actions{display:flex;gap:10px}
   .js .nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - var(--header));overflow-y:auto;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(23,38,43,.16);padding:8px 24px 18px}
@@ -316,8 +316,7 @@ em{font-weight:inherit}
   .nav a:last-child{border-bottom:0}
   .nav a:after{display:none}
 }
-@media(min-width:1141px){.bar-actions{order:3}.nav{margin-left:auto}}
-@media(min-width:1141px) and (max-width:1260px){.nav{gap:19px}}
+@media(min-width:1201px){.bar-actions{order:3}.nav{margin-left:auto;gap:16px}.nav a{letter-spacing:.1em}}
 @media(max-width:850px){
   .shell{width:min(100% - 48px,1180px)}
   .hero-inner{grid-template-columns:1fr;gap:44px;padding:48px 0 52px}
@@ -381,7 +380,7 @@ em{font-weight:inherit}
 <a data-i18n="nav_teaching" href="#didattica">Didattica</a>
 <a data-i18n="nav_perspectives" href="#perspectives">Prospettive</a>
 <a data-i18n="nav_gallery" href="#gallery">Gallery</a>
-<a data-i18n="nav_visit" href="#visit">Visite</a>
+<a data-i18n="nav_visit" href="#visit">Appuntamenti</a>
 <a data-i18n="nav_contact" href="#contact">Contatti</a>
 </nav>
 </div></header>
@@ -547,7 +546,7 @@ em{font-weight:inherit}
 
 <!-- ==================== VISITE ==================== -->
 <section class="view" id="visit">
-<div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="visit_kicker">Prenotazioni</div><h2 class="view-title" tabindex="-1" data-i18n="visit_title">Richiedere<br>una visita.</h2></div><p class="intro" data-i18n="visit_intro">Per prenotare una visita neurologica basta contattare la sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.</p></div></div>
+<div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="visit_kicker">Prenotazioni</div><h2 class="view-title" tabindex="-1" data-i18n="visit_title">Richiedi<br>un appuntamento.</h2></div><p class="intro" data-i18n="visit_intro">Per prenotare una visita neurologica basta contattare la sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.</p></div></div>
 <div class="block"><div class="shell columns two visit-places">
 <article class="column"><div class="kicker" data-i18n="visit1_label">Ospedale · Pozzilli</div><h3>IRCCS NEUROMED</h3><a class="visit-phone" href="tel:+390865929528">0865 929528</a><address>Via Atinense, 18<br>86077 Pozzilli (IS)</address><p data-i18n="visit1_text">Segreteria dell’ambulatorio del Centro Epilessia. Per le visite con il Servizio Sanitario Nazionale serve l’impegnativa del medico curante.</p><div class="links"><a class="textlink" href="https://neuromed.it/prenotazioni/" rel="noopener" target="_blank" data-i18n="visit_online">Prenotazioni online Neuromed ↗</a></div></article>
 <article class="column"><div class="kicker" data-i18n="visit2_label">Studio privato · Isernia</div><h3>Studio Opera</h3><a class="visit-phone" href="tel:+393518041313">351 804 1313</a><address>Viale dei Pentri, 55<br>86170 Isernia (IS)</address><p data-i18n="visit2_text">Visite in regime privato, su appuntamento.</p></article>
@@ -726,9 +725,9 @@ const translations={
     material_open: "Apri il documento ↗",
     menu: "Menu",
     nav_gallery: "Gallery",
-    nav_visit: "Visite",
+    nav_visit: "Appuntamenti",
     visit_kicker: "Prenotazioni",
-    visit_title: "Richiedere<br>una visita.",
+    visit_title: "Richiedi<br>un appuntamento.",
     visit_intro: "Per prenotare una visita neurologica basta contattare la sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.",
     visit1_label: "Ospedale · Pozzilli",
     visit1_text: "Segreteria dell’ambulatorio del Centro Epilessia. Per le visite con il Servizio Sanitario Nazionale serve l’impegnativa del medico curante.",
@@ -786,7 +785,7 @@ const translations={
     teach3_title: "Epilepsy and cognition",
     teach3_text: "Clinical and neuropsychological perspectives on awareness, memory, sleep and the lived experience of epilepsy.",
     library_note: "All materials can be freely read and downloaded; the collection is updated progressively.",
-    nav_appointments: "Appointments",
+    nav_appointments: "Positions",
     nav_publications: "Publications",
     appointments_kicker: "Clinical and academic appointments",
     appointments_title: "Where clinical practice<br>meets research.",
@@ -895,9 +894,9 @@ const translations={
     material_open: "Open document ↗",
     menu: "Menu",
     nav_gallery: "Gallery",
-    nav_visit: "Visits",
-    visit_kicker: "Appointments",
-    visit_title: "Requesting<br>a visit.",
+    nav_visit: "Appointments",
+    visit_kicker: "Bookings",
+    visit_title: "Request<br>an appointment.",
     visit_intro: "To book a neurological visit, simply contact the location you prefer: the hospital in Pozzilli or one of the practices in Molise, Campania and Calabria.",
     visit1_label: "Hospital · Pozzilli",
     visit1_text: "Outpatient office of the Epilepsy Centre. Visits through the Italian National Health Service require a referral from your doctor.",
