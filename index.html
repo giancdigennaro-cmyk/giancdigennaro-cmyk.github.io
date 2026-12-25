@@ -163,11 +163,13 @@ em{font-weight:inherit}
 .after-essay{margin-top:44px}
 .links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:26px}
 
-/* Testi lunghi: primo paragrafo in evidenza, il resto su due colonne */
-.essay{columns:2;column-gap:84px;font-size:15px;line-height:1.85;color:#36454a}
+/* Testi lunghi: apertura in evidenza, il resto su due colonne.
+   L'apertura resta fuori dalle colonne: con column-span Safari ripeteva il testo sopra di essa. */
+.essay{font-size:15px;line-height:1.85;color:#36454a}
+.essay-columns{columns:2;column-gap:84px}
 .essay p{break-inside:avoid;padding-bottom:20px}
-.essay>p:first-child,.essay>.paragraphs:first-child>p:first-child{column-span:all;max-width:820px;padding-bottom:clamp(32px,5vh,48px);font:clamp(20px,2.17vw,29px)/1.5 var(--serif);letter-spacing:-.012em;color:#20343d;text-wrap:pretty}
-.essay.single{columns:auto}
+.essay>.essay-lead,.essay.single>p:first-child{max-width:820px;padding-bottom:clamp(32px,5vh,48px);font:clamp(20px,2.17vw,29px)/1.5 var(--serif);letter-spacing:-.012em;color:#20343d;text-wrap:pretty}
+.essay-lead>p{padding:0}
 .essay.single>p:first-child{padding-bottom:0}
 .essay.compact{margin-bottom:clamp(40px,6vh,60px)}
 .essay.compact>p:first-child{max-width:760px;font:300 16px/1.9 var(--sans);letter-spacing:0;color:#36454a}
@@ -227,10 +229,6 @@ em{font-weight:inherit}
 .book p{margin:24px 0 16px;font-size:14px;line-height:1.75;color:var(--muted)}
 .book .textlink{align-self:flex-start;margin-top:auto}
 .catalog-note{margin-top:40px;font-size:14px;color:var(--muted)}
-.resource-note{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 30px;margin-top:28px;padding:30px 0;border-top:1px solid #cbbfa9;border-bottom:1px solid #cbbfa9}
-.resource-note .mark{font:30px/1 var(--serif);color:var(--gold-dark)}
-.resource-note h4{font-size:21px;line-height:1.3}
-.resource-note p{font-size:14px;color:var(--muted)}
 
 /* Gallery */
 .photos{columns:3;column-gap:28px}
@@ -249,8 +247,8 @@ em{font-weight:inherit}
   .lead-photo{position:relative}
   .lead-photo .small-photo{position:absolute;right:0;top:8px}
   .lead-photo .small-photo.portrait{width:180px}
-  .lead-photo .essay>p:first-child,.lead-photo .essay>.paragraphs:first-child>p:first-child{max-width:min(820px,calc(100% - 290px));min-height:266px}
-  .lead-photo:has(.portrait) .essay>p:first-child,.lead-photo:has(.portrait) .essay>.paragraphs:first-child>p:first-child{min-height:312px}
+  .lead-photo .essay>.essay-lead{max-width:min(820px,calc(100% - 290px));min-height:266px}
+  .lead-photo:has(.portrait) .essay>.essay-lead{min-height:312px}
 }
 .photos-empty{padding:52px 0;border-top:1px solid #cbbfa9;border-bottom:1px solid #cbbfa9;text-align:center;font:italic 21px/1.5 var(--serif);color:#6f5733}
 .photos:not(:empty)+.photos-empty{display:none}
@@ -298,10 +296,11 @@ em{font-weight:inherit}
 /* cornice sottile, come una copertina */
 .hero-inner:before{content:'';position:absolute;inset:22px;border:1px solid rgba(194,167,127,.2);pointer-events:none}
 /* capolettera, filetto tra le colonne e segno di fine articolo */
-.essay{column-rule:1px solid rgba(128,100,60,.2);font-variant-numeric:oldstyle-nums}
-.essay>p:nth-child(2):first-letter,.essay>.paragraphs:first-child>p:nth-child(2):first-letter{float:left;margin:-2px 13px 0 0;font:92px/74px var(--serif);color:var(--gold-dark)}
-.essay:not(.compact)>p:last-child:after,.essay>.paragraphs:last-child>p:last-child:after{content:'';display:inline-block;width:7px;height:7px;margin-left:10px;background:var(--gold);transform:rotate(45deg) translateY(-1px)}
-@media(min-width:851px){.essay:not(.single)>p:not(:first-child),.essay .paragraphs:not(:first-child)>p,.essay .paragraphs:first-child>p:not(:first-child){text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+.essay{font-variant-numeric:oldstyle-nums}
+.essay-columns{column-rule:1px solid rgba(128,100,60,.2)}
+.essay-columns>p:first-child:first-letter,.essay-columns>.paragraphs:first-child>p:first-child:first-letter{float:left;margin:-2px 13px 0 0;font:92px/74px var(--serif);color:var(--gold-dark)}
+.essay.single:not(.compact)>p:last-child:after,.essay-columns>p:last-child:after,.essay-columns>.paragraphs:last-child>p:last-child:after{content:'';display:inline-block;width:7px;height:7px;margin-left:10px;background:var(--gold);transform:rotate(45deg) translateY(-1px)}
+@media(min-width:851px){.essay-columns p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 .intact{hyphens:manual;-webkit-hyphens:manual}
 /* citazione tra due filetti */
 .quote .shell:after{content:'';display:block;width:1px;height:56px;margin:36px auto 0;background:var(--gold)}
@@ -327,7 +326,7 @@ em{font-weight:inherit}
   .view-head .intro{padding-left:20px}
   .block{padding:60px 0}
   .quote{padding:72px 0}
-  .essay{columns:auto}
+  .essay-columns{columns:auto}
   .photos{columns:2;column-gap:20px}
   .with-photo{grid-template-columns:1fr}
   .lead-photo .small-photo{margin-bottom:34px}
@@ -357,8 +356,7 @@ em{font-weight:inherit}
   .pub-side{grid-column:1}
   .pub h4{font-size:18px}
   .book .cover{min-height:270px}
-  .resource-note{grid-template-columns:1fr}
-  .contact-row{grid-template-columns:1fr;padding:24px 0}
+    .contact-row{grid-template-columns:1fr;padding:24px 0}
   .pager .shell{padding:32px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -406,17 +404,18 @@ em{font-weight:inherit}
 <div class="block"><div class="shell lead-photo">
 <figure class="small-photo" hidden><img alt="" loading="lazy"><figcaption></figcaption></figure>
 <div class="essay">
-<div class="paragraphs" data-i18n="profile_copy" data-paragraphs><p>Sono un neurologo epilettologo. Da oltre venticinque anni mi occupo dello studio, della diagnosi e del trattamento delle epilessie, con particolare attenzione alle forme farmacoresistenti, alla chirurgia dell'epilessia e alle strategie terapeutiche innovative, tra cui la neurostimolazione vagale.</p>
-<p>Svolgo la mia attività clinica e scientifica presso l'IRCCS Neuromed di Pozzilli, dove dirigo il Centro per lo Studio e la Cura dell'Epilessia. Da settembre 2026 sono Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies.</p>
+<div class="essay-lead" id="profileLead"><p>Sono un neurologo epilettologo. Da oltre venticinque anni mi occupo dello studio, della diagnosi e del trattamento delle epilessie, con particolare attenzione alle forme farmacoresistenti, alla chirurgia dell'epilessia e alle strategie terapeutiche innovative, tra cui la neurostimolazione vagale.</p></div>
+<div class="essay-columns">
+<div class="paragraphs" data-i18n="profile_copy" data-paragraphs data-lead="profileLead"><p>Svolgo la mia attività clinica e scientifica presso l'IRCCS Neuromed di Pozzilli, dove dirigo il Centro per lo Studio e la Cura dell'Epilessia. Da settembre 2026 sono Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies.</p>
 <p>La mia attività di ricerca si è sviluppata intorno alle diverse dimensioni dell'epilessia: quella biologica ed elettroclinica, quella cognitiva e quella psicologica e sociale. Nel tempo, l'interesse per la pratica neurologica si è esteso allo studio della coscienza, dell'identità personale, della libertà e dello stigma, temi nei quali le neuroscienze incontrano la filosofia e le scienze umane.</p>
 <p>Credo che comprendere una malattia neurologica significhi andare oltre la descrizione dei suoi meccanismi e delle sue manifestazioni cliniche. Significa interrogarsi anche su ciò che essa rappresenta nell'esperienza di chi ne è coinvolto, sulle trasformazioni che può introdurre nella vita individuale e sulle possibilità che la cura può contribuire a restituire.</p></div>
 <div class="paragraphs" data-i18n="profile_path" data-paragraphs><p>Sono responsabile dell’Unità Operativa Complessa dedicata allo studio e alla cura dell’epilessia e del percorso di valutazione dei pazienti candidati al trattamento chirurgico. Nel corso degli anni ho maturato una specifica esperienza nella gestione delle epilessie focali complesse, delle encefalopatie dello sviluppo ed epilettiche e dei disturbi parossistici di difficile inquadramento diagnostico.</p>
 <p>La mia attività universitaria si sviluppa nel dialogo tra neurologia clinica, neuroscienze cognitive e studio della mente, con particolare interesse per i rapporti tra attività cerebrale, coscienza ed esperienza soggettiva.</p>
-<p>La mia attività di ricerca si è concentrata soprattutto sulla caratterizzazione elettroclinica delle epilessie farmacoresistenti, sui predittori di esito della chirurgia, sulla neurostimolazione vagale e sugli aspetti cognitivi, emotivi e psicosociali della malattia. Ho coordinato progetti di ricerca nazionali e partecipato a studi multicentrici e collaborazioni internazionali, ricoprendo anche ruoli di Principal Investigator.</p>
+<p>La mia attività di ricerca si è concentrata soprattutto sulla caratterizzazione elettroclinica delle epilessie farmacoresistenti, sui predittori di esito della chirurgia, sulla neurostimolazione vagale e sugli aspetti cognitivi, emotivi e psicosociali della malattia.</p>
 <p>Sono stato Coordinatore del Gruppo di Studio Epilessia della Società Italiana di Neurologia e ho partecipato alle attività scientifiche della European Academy of Neurology e della Lega Italiana Contro l’Epilessia. Sono Associate Editor di <em>Frontiers in Neurology</em> e svolgo attività editoriale e di revisione per diverse riviste scientifiche internazionali.</p></div>
 <div class="paragraphs" data-i18n="profile_more" data-paragraphs><p>Accanto alla dimensione clinica e sperimentale, coltivo un interesse per le implicazioni filosofiche e antropologiche della neurologia. Mi interessa in particolare il modo in cui una condizione neurologica possa incidere non soltanto sul funzionamento del cervello, ma anche sull’identità personale, sulla coscienza, sulle relazioni e sulle possibilità di vita.</p>
 <p>In questa prospettiva, l’epilessia non coincide con le crisi che la manifestano: è una condizione che coinvolge la persona nella sua interezza e che richiede uno sguardo capace di tenere insieme conoscenza scientifica, esperienza individuale e dimensione umana della cura.</p></div>
-</div>
+</div></div>
 <a class="textlink after-essay" data-i18n="profile_link" href="#work">Esplora le aree di attività&nbsp; ↗</a></div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="teaching_kicker">La conoscenza in circolo</div><h3 data-i18n="teaching_title">Ricerca, didattica<br>e risorse aperte.</h3></div><p class="intro" data-i18n="teaching_intro">Uno spazio dedicato ai contributi scientifici, alla didattica universitaria e ai materiali messi a disposizione di studenti e lettori.</p></div>
@@ -448,11 +447,11 @@ em{font-weight:inherit}
 </div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="clinical_kicker">La pratica clinica</div><h3 data-i18n="clinical_title">La cura comincia<br/>dalla comprensione.</h3></div><p class="intro" data-i18n="clinical_intro">Un percorso che integra competenze neurologiche, strumenti diagnostici e attenzione alla persona.</p></div>
-<div class="essay"><p data-i18n="clinical_p1">Mi occupo di neurologia clinica, con una particolare dedizione allo studio e alla cura dell’epilessia.</p><p data-i18n="clinical_p2">Nel corso della mia attività ho sviluppato una specifica esperienza nella diagnosi e nel trattamento delle epilessie farmacoresistenti, nella valutazione prechirurgica e nella gestione dei pazienti candidati alla chirurgia dell’epilessia. Una parte rilevante del mio lavoro riguarda inoltre la neurostimolazione vagale, le epilessie complesse e le encefalopatie dello sviluppo ed epilettiche.</p><p data-i18n="clinical_p3">La pratica epilettologica richiede di integrare competenze differenti: osservazione clinica, elettroencefalografia, neuroimaging, valutazione neuropsicologica e conoscenza delle possibilità terapeutiche. La diagnosi non è mai soltanto il riconoscimento di un fenomeno elettrico: è un processo che cerca di comprendere la natura del disturbo, il suo significato e le sue conseguenze nella vita della persona.</p><p data-i18n="clinical_p4">Presso l’IRCCS Neuromed di Pozzilli, dove dirigo l’attività del Centro per lo Studio e la Cura dell’Epilessia, questo approccio si traduce in un percorso multidisciplinare che accompagna il paziente dalla definizione diagnostica alla scelta terapeutica, includendo, quando indicato, la valutazione per il trattamento chirurgico.</p><p data-i18n="clinical_p5">Credo che la cura dell’epilessia non possa essere misurata soltanto attraverso la riduzione o la scomparsa delle crisi. È necessario considerare anche la cognizione, l’equilibrio emotivo, le relazioni, l’autonomia e le possibilità di partecipazione alla vita quotidiana.</p></div>
+<div class="essay"><p class="essay-lead" data-i18n="clinical_p1">Mi occupo di neurologia clinica, con una particolare dedizione allo studio e alla cura dell’epilessia.</p><div class="essay-columns"><p data-i18n="clinical_p2">Nel corso della mia attività ho sviluppato una specifica esperienza nella diagnosi e nel trattamento delle epilessie farmacoresistenti, nella valutazione prechirurgica e nella gestione dei pazienti candidati alla chirurgia dell’epilessia. Una parte rilevante del mio lavoro riguarda inoltre la neurostimolazione vagale, le epilessie complesse e le encefalopatie dello sviluppo ed epilettiche.</p><p data-i18n="clinical_p3">La pratica epilettologica richiede di integrare competenze differenti: osservazione clinica, elettroencefalografia, neuroimaging, valutazione neuropsicologica e conoscenza delle possibilità terapeutiche. La diagnosi non è mai soltanto il riconoscimento di un fenomeno elettrico: è un processo che cerca di comprendere la natura del disturbo, il suo significato e le sue conseguenze nella vita della persona.</p><p data-i18n="clinical_p4">Presso l’IRCCS Neuromed di Pozzilli, dove dirigo l’attività del Centro per lo Studio e la Cura dell’Epilessia, questo approccio si traduce in un percorso multidisciplinare che accompagna il paziente dalla definizione diagnostica alla scelta terapeutica, includendo, quando indicato, la valutazione per il trattamento chirurgico.</p><p data-i18n="clinical_p5">Credo che la cura dell’epilessia non possa essere misurata soltanto attraverso la riduzione o la scomparsa delle crisi. È necessario considerare anche la cognizione, l’equilibrio emotivo, le relazioni, l’autonomia e le possibilità di partecipazione alla vita quotidiana.</p></div></div>
 </div></div>
 <div class="block"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="research_kicker">Temi di ricerca</div><h3 data-i18n="research_title">Domande che attraversano<br>i confini disciplinari.</h3></div><p class="intro" data-i18n="research_intro">Interessi di ricerca che mettono in relazione neurologia clinica, cognizione, esperienza psicosociale e fondamenti concettuali delle neuroscienze.</p></div>
-<div class="essay"><p data-i18n="research_p1">La mia attività di ricerca nasce dall’esperienza clinica e dal desiderio di comprendere l’epilessia nelle sue molteplici dimensioni: biologica, elettroclinica, cognitiva e psicosociale.</p><p data-i18n="research_p2">Una parte centrale del mio lavoro è dedicata allo studio delle epilessie farmacoresistenti, alla caratterizzazione dei loro fenotipi elettroclinici e all’identificazione dei fattori che possono orientare le scelte terapeutiche. Mi sono occupato in particolare degli esiti della chirurgia dell’epilessia, dei predittori di efficacia degli interventi e del ruolo della neurostimolazione vagale nel trattamento delle forme non adeguatamente controllate dalla terapia farmacologica.</p><p data-i18n="research_p3">Nel tempo, i miei interessi si sono estesi agli aspetti cognitivi ed emotivi dell’epilessia, alle modificazioni dell’esperienza soggettiva, alla qualità della vita e alle conseguenze psicologiche e sociali della malattia. In questa prospettiva, ho approfondito temi quali lo stigma, l’identità personale, il significato della guarigione e il rapporto tra libertà individuale e condizione neurologica.</p><p data-i18n="research_p4">Un ulteriore ambito di interesse riguarda lo studio della coscienza e dei rapporti tra attività cerebrale, processi mentali ed esperienza soggettiva. È un terreno nel quale la neurologia incontra le neuroscienze cognitive e il pensiero filosofico, aprendo interrogativi che non possono essere esauriti dalla sola descrizione dei meccanismi biologici.</p><p data-i18n="research_p5">Ho coordinato progetti di ricerca nazionali, partecipato a studi multicentrici e collaborazioni internazionali e svolto attività di Principal Investigator in studi clinici e osservazionali. Considero la ricerca un’estensione della pratica clinica: uno strumento per mettere alla prova le conoscenze, riconoscere i limiti delle interpretazioni consolidate e contribuire a una medicina più consapevole della complessità della persona.</p></div>
+<div class="essay"><p class="essay-lead" data-i18n="research_p1">La mia attività di ricerca nasce dall’esperienza clinica e dal desiderio di comprendere l’epilessia nelle sue molteplici dimensioni: biologica, elettroclinica, cognitiva e psicosociale.</p><div class="essay-columns"><p data-i18n="research_p2">Una parte centrale del mio lavoro è dedicata allo studio delle epilessie farmacoresistenti, alla caratterizzazione dei loro fenotipi elettroclinici e all’identificazione dei fattori che possono orientare le scelte terapeutiche. Mi sono occupato in particolare degli esiti della chirurgia dell’epilessia, dei predittori di efficacia degli interventi e del ruolo della neurostimolazione vagale nel trattamento delle forme non adeguatamente controllate dalla terapia farmacologica.</p><p data-i18n="research_p3">Nel tempo, i miei interessi si sono estesi agli aspetti cognitivi ed emotivi dell’epilessia, alle modificazioni dell’esperienza soggettiva, alla qualità della vita e alle conseguenze psicologiche e sociali della malattia. In questa prospettiva, ho approfondito temi quali lo stigma, l’identità personale, il significato della guarigione e il rapporto tra libertà individuale e condizione neurologica.</p><p data-i18n="research_p4">Un ulteriore ambito di interesse riguarda lo studio della coscienza e dei rapporti tra attività cerebrale, processi mentali ed esperienza soggettiva. È un terreno nel quale la neurologia incontra le neuroscienze cognitive e il pensiero filosofico, aprendo interrogativi che non possono essere esauriti dalla sola descrizione dei meccanismi biologici.</p><p data-i18n="research_p5">Ho coordinato progetti di ricerca nazionali, partecipato a studi multicentrici e collaborazioni internazionali e svolto attività di Principal Investigator in studi clinici e osservazionali. Considero la ricerca un’estensione della pratica clinica: uno strumento per mettere alla prova le conoscenze, riconoscere i limiti delle interpretazioni consolidate e contribuire a una medicina più consapevole della complessità della persona.</p></div></div>
 <div class="columns two">
 <article class="column"><div class="number">01</div><h4 data-i18n="research1_title">Epilessia, cognizione e coscienza</h4><p data-i18n="research1_text">Consapevolezza, responsività, memoria e dimensioni neurocognitive dei disturbi epilettici.</p></article>
 <article class="column"><div class="number">02</div><h4 data-i18n="research2_title">Stigma e comorbilità sociale</h4><p data-i18n="research2_text">Conseguenze sociali dell’epilessia, stigma interiorizzato, partecipazione e qualità della vita.</p></article>
@@ -505,7 +504,7 @@ em{font-weight:inherit}
 <div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="teaching_detail_kicker">La didattica</div><h2 class="view-title" tabindex="-1" data-i18n="teaching_detail_title">Trasmettere conoscenze.<br>Coltivare domande.</h2></div><p class="intro" data-i18n="teaching_detail_intro">L’insegnamento come luogo d’incontro tra rigore scientifico, curiosità intellettuale e comprensione della mente.</p></div></div>
 <div class="block"><div class="shell lead-photo">
 <figure class="small-photo" hidden><img alt="" loading="lazy"><figcaption></figcaption></figure>
-<div class="essay"><p data-i18n="teaching_p1">Svolgo attività didattica come Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies, nell’ambito del percorso universitario in Scienze Cognitive e Studi sulla Mente.</p><p data-i18n="teaching_p2">Nel mio insegnamento cerco di mettere in dialogo la prospettiva neurologica e quella delle scienze cognitive: il cervello come sistema biologico, i processi attraverso cui si costruiscono percezione, memoria e consapevolezza, e le questioni che emergono quando si affronta lo studio della coscienza e dell’esperienza soggettiva.</p><p data-i18n="teaching_p3">Accanto ai fondamenti della neurologia e delle neuroscienze, propongo temi che consentono di attraversare i confini disciplinari, dalle principali teorie della coscienza alle ricadute cliniche dei disturbi neurologici, fino al rapporto tra attività cerebrale, mente e comportamento.</p><p data-i18n="teaching_p4">Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.</p></div></div></div>
+<div class="essay"><p class="essay-lead" data-i18n="teaching_p1">Svolgo attività didattica come Professore Associato di Neurologia presso UniNEUROMED – Neuromed Mediterranean University of Sciences and Technologies, nell’ambito del percorso universitario in Scienze Cognitive e Studi sulla Mente.</p><div class="essay-columns"><p data-i18n="teaching_p2">Nel mio insegnamento cerco di mettere in dialogo la prospettiva neurologica e quella delle scienze cognitive: il cervello come sistema biologico, i processi attraverso cui si costruiscono percezione, memoria e consapevolezza, e le questioni che emergono quando si affronta lo studio della coscienza e dell’esperienza soggettiva.</p><p data-i18n="teaching_p3">Accanto ai fondamenti della neurologia e delle neuroscienze, propongo temi che consentono di attraversare i confini disciplinari, dalle principali teorie della coscienza alle ricadute cliniche dei disturbi neurologici, fino al rapporto tra attività cerebrale, mente e comportamento.</p><p data-i18n="teaching_p4">Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.</p></div></div></div></div>
 <div class="block alt"><div class="shell">
 <div class="block-head"><div><div class="kicker" data-i18n="library_kicker">Biblioteca didattica aperta</div><h3 data-i18n="library_title">Idee, concetti<br>e materiali per apprendere.</h3></div><p class="intro" data-i18n="library_intro">Uno spazio pubblico di apprendimento per studenti e lettori interessati alla neurologia, alle scienze cognitive e alle neuroscienze.</p></div>
 <div class="essay single compact"><p data-i18n="library_text">L’attività didattica rappresenta per me un’occasione per esplorare il rapporto tra conoscenza neurologica, neuroscienze cognitive e comprensione della mente. Nei miei insegnamenti affronto il cervello come sistema biologico e, al tempo stesso, come fondamento dei processi percettivi, cognitivi e dell’esperienza cosciente. Cerco di mettere in dialogo dati scientifici, modelli teorici e prospettive filosofiche, favorendo negli studenti una comprensione critica dei temi affrontati. In questa sezione raccolgo materiali didattici, dispense, presentazioni e letture di approfondimento destinati agli studenti e a chiunque sia interessato allo studio del cervello e della mente.</p></div>
@@ -516,12 +515,10 @@ em{font-weight:inherit}
 </div>
 </div></div>
 <div class="block"><div class="shell">
-<div class="block-head"><div><div class="kicker" data-i18n="resources_kicker">Conoscenza aperta</div><h3 data-i18n="resources_title">Materiali didattici<br>accessibili a tutti.</h3></div><p class="intro" data-i18n="resources_intro">Uno spazio destinato a ospitare dispense, slide e risorse introduttive per studenti e lettori interessati a neurologia, scienze cognitive e neuroscienze.</p></div>
-<div class="essay single compact"><p data-i18n="materials_text">Una raccolta di dispense, presentazioni e letture di approfondimento a supporto degli insegnamenti. Materiali pensati per accompagnare lo studio individuale e favorire una comprensione critica degli argomenti trattati.</p></div>
+<div class="block-head"><div><div class="kicker" data-i18n="resources_kicker">Conoscenza aperta</div><h3 data-i18n="resources_title">Materiali didattici<br>accessibili a tutti.</h3></div><p class="intro" data-i18n="materials_text">Una raccolta di dispense, presentazioni e letture di approfondimento a supporto degli insegnamenti. Materiali pensati per accompagnare lo studio individuale e favorire una comprensione critica degli argomenti trattati.</p></div>
 <!-- I materiali arrivano da didattica.json e si modificano dal CMS -->
 <div class="catalog" id="didattica-materiali"></div>
 <p class="catalog-note" data-i18n="library_note">I materiali sono consultabili e scaricabili liberamente; la raccolta viene aggiornata progressivamente.</p>
-<div class="resource-note"><div class="mark" aria-hidden="true">↗</div><div><h4 data-i18n="resources_card_title">Risorse didattiche pubbliche</h4><p data-i18n="resources_card_text">Dispense, tracce e articoli in PDF. Le presentazioni originali saranno aggiunte progressivamente.</p></div><span class="kicker" data-i18n="resources_status">ACCESSO LIBERO</span></div>
 </div></div>
 </section>
 
@@ -553,10 +550,6 @@ em{font-weight:inherit}
 <article class="column"><div class="kicker" data-i18n="visit3_label">Studio · San Valentino Torio (SA)</div><h3>Hello Salute</h3><a class="visit-phone" href="tel:+393924057990">392 405 7990</a><address>Via Orto, 91<br>84010 San Valentino Torio (SA)</address><p data-i18n="visit3_text">Visite su appuntamento.</p></article>
 <article class="column"><div class="kicker" data-i18n="visit5_label">Studio · Vallo della Lucania (SA)</div><h3>Studio medico D’Arena</h3><a class="visit-phone" href="https://wa.me/393473414531" rel="noopener" target="_blank">347 341 4531</a><address>Via Giuseppe Garibaldi, 25/C-F<br>84078 Vallo della Lucania (SA)</address><p data-i18n="visit5_text">Visite su appuntamento, da richiedere con un messaggio WhatsApp.</p></article>
 <article class="column"><div class="kicker" data-i18n="visit4_label">Studio · Scalea (CS)</div><h3>CTF</h3><a class="visit-phone" href="tel:+39098521636">0985 21636</a><address>Via Lauro, 57<br>87029 Scalea (CS)</address><p data-i18n="visit4_text">Visite su appuntamento.</p></article>
-</div></div>
-<div class="block alt"><div class="shell columns two">
-<article class="column"><h3 data-i18n="visit_bring_title">Che cosa portare</h3><p data-i18n="visit_bring_text">Documento d’identità, tessera sanitaria, elenco dei farmaci che assumi ed esami o referti già disponibili.</p></article>
-<article class="column"><h3 data-i18n="visit_urgent_title">In caso di urgenza</h3><p data-i18n="visit_urgent">Questi numeri servono solo per le prenotazioni. In caso di emergenza chiama il 112 o il 118.</p></article>
 </div></div>
 </section>
 
@@ -658,10 +651,6 @@ const translations={
     teaching_p4: "Considero la didattica non una semplice trasmissione di nozioni, ma un esercizio di orientamento: offrire strumenti per comprendere, distinguere i livelli di spiegazione e sviluppare un pensiero autonomo, capace di tenere insieme evidenze scientifiche e interrogativi concettuali.",
     resources_kicker: "Conoscenza aperta",
     resources_title: "Materiali didattici<br>accessibili a tutti.",
-    resources_intro: "Uno spazio destinato a ospitare dispense, slide e risorse introduttive per studenti e lettori interessati a neurologia, scienze cognitive e neuroscienze.",
-    resources_card_title: "Risorse didattiche pubbliche",
-    resources_card_text: "Dispense, tracce e articoli in PDF. Le presentazioni originali saranno aggiunte progressivamente.",
-    resources_status: "ACCESSO LIBERO",
     perspectives_kicker: "Oltre la cornice clinica",
     perspectives_title: "Il cervello è biologico.<br>L’esperienza è umana.",
     perspectives_text: "La neurologia descrive i processi del cervello; la riflessione cerca di comprendere ciò che quei processi significano nell’esperienza di una persona. In questo spazio propongo considerazioni sull’epilessia e sulla coscienza, sul rapporto tra mente e corpo, sulla libertà, sull’identità e sullo stigma. Sono temi che attraversano la pratica clinica e la ricerca, ma che richiedono anche il dialogo con la filosofia e le scienze umane. Perché una malattia neurologica non modifica soltanto una funzione: può incidere sul modo in cui abitiamo il mondo, costruiamo relazioni e immaginiamo le nostre possibilità.",
@@ -709,7 +698,7 @@ const translations={
     path4_text: "Attività accademica presso UniNEUROMED e attività clinico-scientifica presso IRCCS NEUROMED.",
     footer_role: "Neurologo · Epilettologo · Docente universitario",
     footer_note: "Sito accademico personale · Contenuti selezionati",
-    profile_path: "Sono responsabile dell’Unità Operativa Complessa dedicata allo studio e alla cura dell’epilessia e del percorso di valutazione dei pazienti candidati al trattamento chirurgico. Nel corso degli anni ho maturato una specifica esperienza nella gestione delle epilessie focali complesse, delle encefalopatie dello sviluppo ed epilettiche e dei disturbi parossistici di difficile inquadramento diagnostico.<br><br>La mia attività universitaria si sviluppa nel dialogo tra neurologia clinica, neuroscienze cognitive e studio della mente, con particolare interesse per i rapporti tra attività cerebrale, coscienza ed esperienza soggettiva.<br><br>La mia attività di ricerca si è concentrata soprattutto sulla caratterizzazione elettroclinica delle epilessie farmacoresistenti, sui predittori di esito della chirurgia, sulla neurostimolazione vagale e sugli aspetti cognitivi, emotivi e psicosociali della malattia. Ho coordinato progetti di ricerca nazionali e partecipato a studi multicentrici e collaborazioni internazionali, ricoprendo anche ruoli di Principal Investigator.<br><br>Sono stato Coordinatore del Gruppo di Studio Epilessia della Società Italiana di Neurologia e ho partecipato alle attività scientifiche della European Academy of Neurology e della Lega Italiana Contro l’Epilessia. Sono Associate Editor di <em>Frontiers in Neurology</em> e svolgo attività editoriale e di revisione per diverse riviste scientifiche internazionali.",
+    profile_path: "Sono responsabile dell’Unità Operativa Complessa dedicata allo studio e alla cura dell’epilessia e del percorso di valutazione dei pazienti candidati al trattamento chirurgico. Nel corso degli anni ho maturato una specifica esperienza nella gestione delle epilessie focali complesse, delle encefalopatie dello sviluppo ed epilettiche e dei disturbi parossistici di difficile inquadramento diagnostico.<br><br>La mia attività universitaria si sviluppa nel dialogo tra neurologia clinica, neuroscienze cognitive e studio della mente, con particolare interesse per i rapporti tra attività cerebrale, coscienza ed esperienza soggettiva.<br><br>La mia attività di ricerca si è concentrata soprattutto sulla caratterizzazione elettroclinica delle epilessie farmacoresistenti, sui predittori di esito della chirurgia, sulla neurostimolazione vagale e sugli aspetti cognitivi, emotivi e psicosociali della malattia.<br><br>Sono stato Coordinatore del Gruppo di Studio Epilessia della Società Italiana di Neurologia e ho partecipato alle attività scientifiche della European Academy of Neurology e della Lega Italiana Contro l’Epilessia. Sono Associate Editor di <em>Frontiers in Neurology</em> e svolgo attività editoriale e di revisione per diverse riviste scientifiche internazionali.",
     perspectives_intro: "Saggi e riflessioni su epilessia, coscienza, libertà, identità, cura e significato sociale della malattia: un luogo in cui l’osservazione clinica dialoga con la filosofia e le scienze umane.",
     library_text: "L’attività didattica rappresenta per me un’occasione per esplorare il rapporto tra conoscenza neurologica, neuroscienze cognitive e comprensione della mente. Nei miei insegnamenti affronto il cervello come sistema biologico e, al tempo stesso, come fondamento dei processi percettivi, cognitivi e dell’esperienza cosciente. Cerco di mettere in dialogo dati scientifici, modelli teorici e prospettive filosofiche, favorendo negli studenti una comprensione critica dei temi affrontati. In questa sezione raccolgo materiali didattici, dispense, presentazioni e letture di approfondimento destinati agli studenti e a chiunque sia interessato allo studio del cervello e della mente.",
     area1_label: "01 · Area disciplinare",
@@ -740,10 +729,6 @@ const translations={
     visit4_text: "Visite su appuntamento.",
     visit5_label: "Studio · Vallo della Lucania (SA)",
     visit5_text: "Visite su appuntamento, da richiedere con un messaggio WhatsApp.",
-    visit_bring_title: "Che cosa portare",
-    visit_bring_text: "Documento d’identità, tessera sanitaria, elenco dei farmaci che assumi ed esami o referti già disponibili.",
-    visit_urgent_title: "In caso di urgenza",
-    visit_urgent: "Questi numeri servono solo per le prenotazioni. In caso di emergenza chiama il 112 o il 118.",
     gallery_kicker: "Gallery",
     gallery_title: "Immagini<br>e momenti.",
     gallery_empty: "Le immagini saranno pubblicate prossimamente.",
@@ -827,10 +812,6 @@ const translations={
     teaching_p4: "I see teaching not simply as the transmission of information, but as an exercise in intellectual orientation: providing tools to understand, distinguish levels of explanation and develop independent thinking that can hold scientific evidence and conceptual questions together.",
     resources_kicker: "Open learning",
     resources_title: "Teaching materials,<br>available to everyone.",
-    resources_intro: "A space intended to host lecture notes, slides and introductory resources for students and readers interested in neurology, cognitive science and neuroscience.",
-    resources_card_title: "Public educational resources",
-    resources_card_text: "Lecture notes, outlines and articles in PDF. The original presentations will be added progressively.",
-    resources_status: "OPEN ACCESS",
     perspectives_kicker: "Beyond the clinical frame",
     perspectives_title: "The brain is biological.<br>Experience is human.",
     perspectives_text: "Neurology describes the processes of the brain; reflection seeks to understand what those processes mean in a person’s experience. This space brings together thoughts on epilepsy and consciousness, the relationship between mind and body, freedom, identity and stigma. These themes run through clinical practice and research, while also calling for a dialogue with philosophy and the human sciences. A neurological condition does not alter a function alone: it may affect how we inhabit the world, build relationships and imagine our possibilities.",
@@ -878,7 +859,7 @@ const translations={
     path4_text: "Academic activity at UniNEUROMED and clinical-scientific work at IRCCS NEUROMED.",
     footer_role: "Neurologist · Epileptologist · Academic",
     footer_note: "Personal academic website · Selected content",
-    profile_path: "I lead the Complex Operating Unit dedicated to the study and treatment of epilepsy and the assessment pathway for patients considered for epilepsy surgery. Over the years, I have developed specific expertise in complex focal epilepsies, developmental and epileptic encephalopathies, and paroxysmal disorders that are difficult to classify diagnostically.<br><br>My academic work brings clinical neurology into dialogue with cognitive neuroscience and the study of the mind, with particular interest in the relationships between brain activity, consciousness and subjective experience.<br><br>My research has focused especially on the electroclinical characterisation of drug-resistant epilepsies, predictors of epilepsy surgery outcomes, vagus nerve stimulation, and the cognitive, emotional and psychosocial dimensions of the condition. I have coordinated national research projects and participated in multicentre studies and international collaborations, also serving as Principal Investigator.<br><br>I have served as Coordinator of the Epilepsy Study Group of the Italian Society of Neurology and have contributed to the scientific activities of the European Academy of Neurology and the Italian League Against Epilepsy. I am Associate Editor of <em>Frontiers in Neurology</em> and undertake editorial and peer-review work for several international scientific journals.",
+    profile_path: "I lead the Complex Operating Unit dedicated to the study and treatment of epilepsy and the assessment pathway for patients considered for epilepsy surgery. Over the years, I have developed specific expertise in complex focal epilepsies, developmental and epileptic encephalopathies, and paroxysmal disorders that are difficult to classify diagnostically.<br><br>My academic work brings clinical neurology into dialogue with cognitive neuroscience and the study of the mind, with particular interest in the relationships between brain activity, consciousness and subjective experience.<br><br>My research has focused especially on the electroclinical characterisation of drug-resistant epilepsies, predictors of epilepsy surgery outcomes, vagus nerve stimulation, and the cognitive, emotional and psychosocial dimensions of the condition.<br><br>I have served as Coordinator of the Epilepsy Study Group of the Italian Society of Neurology and have contributed to the scientific activities of the European Academy of Neurology and the Italian League Against Epilepsy. I am Associate Editor of <em>Frontiers in Neurology</em> and undertake editorial and peer-review work for several international scientific journals.",
     perspectives_intro: "Essays and reflections on epilepsy, consciousness, freedom, identity, care and the social meaning of illness: a place where clinical observation enters into dialogue with philosophy and the human sciences.",
     library_text: "For me, teaching is an opportunity to explore the relationship between neurological knowledge, cognitive neuroscience and the understanding of the mind. In my courses I approach the brain as a biological system and, at the same time, as the foundation of perceptual and cognitive processes and of conscious experience. I seek to bring scientific data, theoretical models and philosophical perspectives into dialogue, encouraging students to develop a critical understanding of the topics addressed. This section brings together teaching materials, lecture notes, presentations and further reading for students and for anyone interested in the study of the brain and the mind.",
     area1_label: "01 · Subject area",
@@ -909,10 +890,6 @@ const translations={
     visit4_text: "Visits by appointment.",
     visit5_label: "Practice · Vallo della Lucania (SA)",
     visit5_text: "Visits by appointment: please send a WhatsApp message.",
-    visit_bring_title: "What to bring",
-    visit_bring_text: "Identity document, health card, a list of the medicines you take and any test results or reports you already have.",
-    visit_urgent_title: "In an emergency",
-    visit_urgent: "These numbers are for bookings only. In an emergency in Italy, call 112 or 118.",
     gallery_kicker: "Gallery",
     gallery_title: "Images<br>and moments.",
     gallery_empty: "Images will be published soon.",
@@ -947,6 +924,8 @@ function setLanguage(next){
     // i nomi propri non vanno a capo con il trattino
     const text=translations[next][el.dataset.i18n]?.replace(/UniNEUROMED|Neuromed/g,'<span class="intact">$&</span>');
     if(text!==undefined)el.innerHTML='paragraphs' in el.dataset?toParagraphs(text):text;
+    // data-lead: il primo paragrafo è l'apertura e sta fuori dalle colonne
+    if(el.dataset.lead)$(el.dataset.lead).replaceChildren(el.firstElementChild);
   });
   const toggle=$('languageToggle');
   toggle.textContent=next==='en'?'IT':'EN';
