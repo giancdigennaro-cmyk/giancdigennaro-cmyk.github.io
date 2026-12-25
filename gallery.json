@@ -63,6 +63,11 @@
       "pagine": true,
       "immagine": "/materiali/img_7657.jpg",
       "didascalia": "Islanda, Casa nel prato"
+    },
+    {
+      "pagine": false,
+      "immagine": "/materiali/img_7569.jpeg",
+      "didascalia": "Islanda, on the road "
     }
   ]
 }
