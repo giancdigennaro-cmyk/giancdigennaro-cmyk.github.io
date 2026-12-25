@@ -41,6 +41,12 @@
       "titolo": "La Coscienza",
       "descrizione": "Lezione sui diversi modelli teorici sulla Coscienza",
       "area": "Neuroscienze cognitive"
+    },
+    {
+      "file": "/materiali/il-dolore.pdf",
+      "titolo": "Il dolore",
+      "descrizione": "Neurofisiologia del dolore",
+      "area": "Neuroscienze cognitive"
     }
   ]
 }
