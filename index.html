@@ -267,6 +267,10 @@ em{font-weight:inherit}
 .lightbox-next{right:20px;top:calc(50% - 24px)}
 .lightbox button[hidden]{display:none}
 
+/* Visite */
+.visit-phone{display:inline-block;margin:6px 0 20px;font:clamp(24px,2.8vw,34px)/1.3 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums;white-space:nowrap;color:var(--gold-dark);background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:color .2s}
+.visit-phone:hover{color:var(--navy)}
+
 /* Contatti */
 .contact-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px 48px;align-items:baseline;padding:34px 0;border-top:1px solid #cbbfa9}
 .contact-row:last-child{border-bottom:1px solid #cbbfa9}
@@ -373,6 +377,7 @@ em{font-weight:inherit}
 <a data-i18n="nav_teaching" href="#didattica">Didattica</a>
 <a data-i18n="nav_perspectives" href="#perspectives">Prospettive</a>
 <a data-i18n="nav_gallery" href="#gallery">Gallery</a>
+<a data-i18n="nav_visit" href="#visit">Visite</a>
 <a data-i18n="nav_contact" href="#contact">Contatti</a>
 </nav>
 </div></header>
@@ -533,6 +538,19 @@ em{font-weight:inherit}
 <!-- Le foto arrivano da gallery.json e si modificano dal CMS -->
 <div class="photos" id="gallery-photos"></div>
 <p class="photos-empty" id="gallery-empty" data-i18n="gallery_empty">Le immagini saranno pubblicate prossimamente.</p>
+</div></div>
+</section>
+
+<!-- ==================== VISITE ==================== -->
+<section class="view" id="visit">
+<div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="visit_kicker">Prenotazioni</div><h2 class="view-title" tabindex="-1" data-i18n="visit_title">Richiedere<br>una visita.</h2></div><p class="intro" data-i18n="visit_intro">Per prenotare una visita neurologica basta una telefonata alla sede che preferisci: l’ospedale a Pozzilli o lo studio privato a Isernia.</p></div></div>
+<div class="block"><div class="shell columns two roles">
+<article class="column"><div class="kicker" data-i18n="visit1_label">Ospedale · Pozzilli</div><h3>IRCCS NEUROMED</h3><a class="visit-phone" href="tel:+390865929528">0865 929528</a><p data-i18n="visit1_text">Segreteria dell’ambulatorio del Centro Epilessia. Per le visite con il Servizio Sanitario Nazionale serve l’impegnativa del medico curante.</p><div class="links"><a class="textlink" href="https://neuromed.it/prenotazioni/" rel="noopener" target="_blank" data-i18n="visit_online">Prenotazioni online Neuromed ↗</a></div></article>
+<article class="column"><div class="kicker" data-i18n="visit2_label">Studio privato · Isernia</div><h3>Studio Opera</h3><a class="visit-phone" href="tel:+393518041313">351 804 1313</a><p data-i18n="visit2_text">Visite in regime privato, su appuntamento.</p></article>
+</div></div>
+<div class="block alt"><div class="shell columns two">
+<article class="column"><h3 data-i18n="visit_bring_title">Che cosa portare</h3><p data-i18n="visit_bring_text">Documento d’identità, tessera sanitaria, elenco dei farmaci che assumi ed esami o referti già disponibili.</p></article>
+<article class="column"><h3 data-i18n="visit_urgent_title">In caso di urgenza</h3><p data-i18n="visit_urgent">Questi numeri servono solo per le prenotazioni. In caso di emergenza chiama il 112 o il 118.</p></article>
 </div></div>
 </section>
 
@@ -701,6 +719,19 @@ const translations={
     material_open: "Apri il documento ↗",
     menu: "Menu",
     nav_gallery: "Gallery",
+    nav_visit: "Visite",
+    visit_kicker: "Prenotazioni",
+    visit_title: "Richiedere<br>una visita.",
+    visit_intro: "Per prenotare una visita neurologica basta una telefonata alla sede che preferisci: l’ospedale a Pozzilli o lo studio privato a Isernia.",
+    visit1_label: "Ospedale · Pozzilli",
+    visit1_text: "Segreteria dell’ambulatorio del Centro Epilessia. Per le visite con il Servizio Sanitario Nazionale serve l’impegnativa del medico curante.",
+    visit_online: "Prenotazioni online Neuromed ↗",
+    visit2_label: "Studio privato · Isernia",
+    visit2_text: "Visite in regime privato, su appuntamento.",
+    visit_bring_title: "Che cosa portare",
+    visit_bring_text: "Documento d’identità, tessera sanitaria, elenco dei farmaci che assumi ed esami o referti già disponibili.",
+    visit_urgent_title: "In caso di urgenza",
+    visit_urgent: "Questi numeri servono solo per le prenotazioni. In caso di emergenza chiama il 112 o il 118.",
     gallery_kicker: "Gallery",
     gallery_title: "Immagini<br>e momenti.",
     gallery_empty: "Le immagini saranno pubblicate prossimamente.",
@@ -851,6 +882,19 @@ const translations={
     material_open: "Open document ↗",
     menu: "Menu",
     nav_gallery: "Gallery",
+    nav_visit: "Visits",
+    visit_kicker: "Appointments",
+    visit_title: "Requesting<br>a visit.",
+    visit_intro: "To book a neurological visit, simply call the location you prefer: the hospital in Pozzilli or the private practice in Isernia.",
+    visit1_label: "Hospital · Pozzilli",
+    visit1_text: "Outpatient office of the Epilepsy Centre. Visits through the Italian National Health Service require a referral from your doctor.",
+    visit_online: "Neuromed online booking ↗",
+    visit2_label: "Private practice · Isernia",
+    visit2_text: "Private visits, by appointment.",
+    visit_bring_title: "What to bring",
+    visit_bring_text: "Identity document, health card, a list of the medicines you take and any test results or reports you already have.",
+    visit_urgent_title: "In an emergency",
+    visit_urgent: "These numbers are for bookings only. In an emergency in Italy, call 112 or 118.",
     gallery_kicker: "Gallery",
     gallery_title: "Images<br>and moments.",
     gallery_empty: "Images will be published soon.",
@@ -915,7 +959,7 @@ function updateLabels(){
   menuLinks.forEach((a,i)=>{
     const head=document.querySelector(`${a.hash} .view-head`);
     head.dataset.initial=a.textContent.trim()[0];
-    head.querySelector('.kicker').dataset.number=['I','II','III','IV','V','VI','VII','VIII'][i]||i+1;
+    head.querySelector('.kicker').dataset.number=['I','II','III','IV','V','VI','VII','VIII','IX'][i]||i+1;
   });
 }
 function closeMenu(){$('menu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');}
