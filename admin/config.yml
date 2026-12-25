@@ -85,3 +85,9 @@ collections:
                 name: didascalia_en
                 widget: string
                 required: false
+              - label: "Mostra anche nelle pagine del sito"
+                name: pagine
+                widget: boolean
+                default: false
+                required: false
+                hint: "Attiva solo se nella foto non ci sono volti: comparirà a rotazione, piccola e in seppia"

@@ -2,38 +2,47 @@
   "foto": [
     {
       "immagine": "/materiali/img_7551.jpg",
-      "didascalia": "Islanda, Laghetto"
+      "didascalia": "Islanda, Laghetto",
+      "pagine": true
     },
     {
-      "immagine": "/materiali/img_7552.jpg"
+      "immagine": "/materiali/img_7552.jpg",
+      "pagine": true
     },
     {
       "immagine": "/materiali/img_8653.jpeg",
-      "didascalia": "Pozzilli, Natale"
+      "didascalia": "Pozzilli, Natale",
+      "pagine": true
     },
     {
       "immagine": "/materiali/img_7847.jpeg",
-      "didascalia": "Atene, Partenone di notte"
+      "didascalia": "Atene, Partenone di notte",
+      "pagine": true
     },
     {
       "immagine": "/materiali/img_7821.jpeg",
-      "didascalia": "Atene, EEC 2026"
+      "didascalia": "Atene, EEC 2026",
+      "pagine": false
     },
     {
       "immagine": "/materiali/img_7775.jpeg",
-      "didascalia": "Isernia, Fëdor"
+      "didascalia": "Isernia, Fëdor",
+      "pagine": true
     },
     {
       "immagine": "/materiali/img_7625.jpeg",
-      "didascalia": "Islanda, Spiaggia nera"
+      "didascalia": "Islanda, Spiaggia nera",
+      "pagine": true
     },
     {
       "immagine": "/materiali/img_7461.jpeg",
-      "didascalia": "Islanda, Reykjavík"
+      "didascalia": "Islanda, Reykjavík",
+      "pagine": false
     },
     {
       "immagine": "/materiali/img_8440.jpeg",
-      "didascalia": "Isernia, Natura morta"
+      "didascalia": "Isernia, Natura morta",
+      "pagine": true
     }
   ]
 }
