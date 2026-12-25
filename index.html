@@ -269,6 +269,7 @@ em{font-weight:inherit}
 
 /* Visite */
 .visit-places{row-gap:64px}
+.visit-places .column:first-child{grid-column:1/-1}
 .visit-places h3{font-size:clamp(26px,2.7vw,34px)}
 .visit-phone{display:inline-block;margin:6px 0 20px;font:clamp(24px,2.8vw,34px)/1.3 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums;white-space:nowrap;color:var(--gold-dark);background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:color .2s}
 .visit-places address{margin-bottom:14px;font:16px/1.6 var(--serif);color:#20343d}
@@ -546,11 +547,12 @@ em{font-weight:inherit}
 
 <!-- ==================== VISITE ==================== -->
 <section class="view" id="visit">
-<div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="visit_kicker">Prenotazioni</div><h2 class="view-title" tabindex="-1" data-i18n="visit_title">Richiedere<br>una visita.</h2></div><p class="intro" data-i18n="visit_intro">Per prenotare una visita neurologica basta una telefonata alla sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.</p></div></div>
+<div class="view-head"><div class="shell"><div><div class="kicker" data-i18n="visit_kicker">Prenotazioni</div><h2 class="view-title" tabindex="-1" data-i18n="visit_title">Richiedere<br>una visita.</h2></div><p class="intro" data-i18n="visit_intro">Per prenotare una visita neurologica basta contattare la sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.</p></div></div>
 <div class="block"><div class="shell columns two visit-places">
 <article class="column"><div class="kicker" data-i18n="visit1_label">Ospedale · Pozzilli</div><h3>IRCCS NEUROMED</h3><a class="visit-phone" href="tel:+390865929528">0865 929528</a><address>Via Atinense, 18<br>86077 Pozzilli (IS)</address><p data-i18n="visit1_text">Segreteria dell’ambulatorio del Centro Epilessia. Per le visite con il Servizio Sanitario Nazionale serve l’impegnativa del medico curante.</p><div class="links"><a class="textlink" href="https://neuromed.it/prenotazioni/" rel="noopener" target="_blank" data-i18n="visit_online">Prenotazioni online Neuromed ↗</a></div></article>
 <article class="column"><div class="kicker" data-i18n="visit2_label">Studio privato · Isernia</div><h3>Studio Opera</h3><a class="visit-phone" href="tel:+393518041313">351 804 1313</a><address>Viale dei Pentri, 55<br>86170 Isernia (IS)</address><p data-i18n="visit2_text">Visite in regime privato, su appuntamento.</p></article>
 <article class="column"><div class="kicker" data-i18n="visit3_label">Studio · San Valentino Torio (SA)</div><h3>Hello Salute</h3><a class="visit-phone" href="tel:+393924057990">392 405 7990</a><address>Via Orto, 91<br>84010 San Valentino Torio (SA)</address><p data-i18n="visit3_text">Visite su appuntamento.</p></article>
+<article class="column"><div class="kicker" data-i18n="visit5_label">Studio · Vallo della Lucania (SA)</div><h3>Studio medico D’Arena</h3><a class="visit-phone" href="https://wa.me/393473414531" rel="noopener" target="_blank">347 341 4531</a><address>Via Giuseppe Garibaldi, 25/C-F<br>84078 Vallo della Lucania (SA)</address><p data-i18n="visit5_text">Visite su appuntamento, da richiedere con un messaggio WhatsApp.</p></article>
 <article class="column"><div class="kicker" data-i18n="visit4_label">Studio · Scalea (CS)</div><h3>CTF</h3><a class="visit-phone" href="tel:+39098521636">0985 21636</a><address>Via Lauro, 57<br>87029 Scalea (CS)</address><p data-i18n="visit4_text">Visite su appuntamento.</p></article>
 </div></div>
 <div class="block alt"><div class="shell columns two">
@@ -727,7 +729,7 @@ const translations={
     nav_visit: "Visite",
     visit_kicker: "Prenotazioni",
     visit_title: "Richiedere<br>una visita.",
-    visit_intro: "Per prenotare una visita neurologica basta una telefonata alla sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.",
+    visit_intro: "Per prenotare una visita neurologica basta contattare la sede che preferisci: l’ospedale a Pozzilli o uno degli studi in Molise, Campania e Calabria.",
     visit1_label: "Ospedale · Pozzilli",
     visit1_text: "Segreteria dell’ambulatorio del Centro Epilessia. Per le visite con il Servizio Sanitario Nazionale serve l’impegnativa del medico curante.",
     visit_online: "Prenotazioni online Neuromed ↗",
@@ -737,6 +739,8 @@ const translations={
     visit3_text: "Visite su appuntamento.",
     visit4_label: "Studio · Scalea (CS)",
     visit4_text: "Visite su appuntamento.",
+    visit5_label: "Studio · Vallo della Lucania (SA)",
+    visit5_text: "Visite su appuntamento, da richiedere con un messaggio WhatsApp.",
     visit_bring_title: "Che cosa portare",
     visit_bring_text: "Documento d’identità, tessera sanitaria, elenco dei farmaci che assumi ed esami o referti già disponibili.",
     visit_urgent_title: "In caso di urgenza",
@@ -894,7 +898,7 @@ const translations={
     nav_visit: "Visits",
     visit_kicker: "Appointments",
     visit_title: "Requesting<br>a visit.",
-    visit_intro: "To book a neurological visit, simply call the location you prefer: the hospital in Pozzilli or one of the practices in Molise, Campania and Calabria.",
+    visit_intro: "To book a neurological visit, simply contact the location you prefer: the hospital in Pozzilli or one of the practices in Molise, Campania and Calabria.",
     visit1_label: "Hospital · Pozzilli",
     visit1_text: "Outpatient office of the Epilepsy Centre. Visits through the Italian National Health Service require a referral from your doctor.",
     visit_online: "Neuromed online booking ↗",
@@ -904,6 +908,8 @@ const translations={
     visit3_text: "Visits by appointment.",
     visit4_label: "Practice · Scalea (CS)",
     visit4_text: "Visits by appointment.",
+    visit5_label: "Practice · Vallo della Lucania (SA)",
+    visit5_text: "Visits by appointment: please send a WhatsApp message.",
     visit_bring_title: "What to bring",
     visit_bring_text: "Identity document, health card, a list of the medicines you take and any test results or reports you already have.",
     visit_urgent_title: "In an emergency",
