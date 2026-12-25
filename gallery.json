@@ -1,14 +1,6 @@
 {
   "foto": [
     {
-      "immagine": "/materiali/foto1.jpeg",
-      "didascalia": "Atene, Acropoli"
-    },
-    {
-      "immagine": "/materiali/img_7544.heic",
-      "didascalia": "Islanda, Cascata"
-    },
-    {
       "immagine": "/materiali/img_7551.heic",
       "didascalia": "Islanda, Laghetto"
     },
@@ -38,6 +30,10 @@
     {
       "immagine": "/materiali/img_7461.jpeg",
       "didascalia": "Islanda, Reykjavík"
+    },
+    {
+      "immagine": "/materiali/img_8440.jpeg",
+      "didascalia": "Isernia, Natura morta"
     }
   ]
 }
