@@ -1,0 +1,55 @@
+# Dopo ogni salvataggio dal CMS converte in JPEG le foto nuove e toglie la posizione GPS
+name: Prepara le foto
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "materiali/**"
+      - "gallery.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: foto
+
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Installa le librerie
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow==13.0.0 pillow-heif==1.9.0
+      - name: Converti e pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            # riparte sempre dall'ultima versione, se nel frattempo il CMS ha salvato altro
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            status=0
+            "$RUNNER_TEMP/venv/bin/python" .github/scripts/prepara_foto.py || status=$?
+            git add -A materiali foto gallery.json didattica.json
+            if git diff --cached --quiet; then
+              echo "Nessuna foto da preparare"
+              exit $status
+            fi
+            git commit --quiet -m "Prepara le foto nuove: JPEG senza posizione"
+            if git push --quiet origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Aggiornamento del sito non richiesto"
+              exit $status
+            fi
+          done
+          echo "::error::Non è stato possibile salvare le foto"
+          exit 1
