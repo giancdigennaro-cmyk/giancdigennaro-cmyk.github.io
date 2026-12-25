@@ -46,8 +46,13 @@
     },
     {
       "pagine": true,
-      "immagine": "/materiali/img_7554.jpg",
+      "immagine": "/materiali/img_7554.heic",
       "didascalia": "Islanda, Cavalli"
+    },
+    {
+      "pagine": true,
+      "immagine": "/materiali/img_7585.heic",
+      "didascalia": "Islanda, Casa blu"
     }
   ]
 }
