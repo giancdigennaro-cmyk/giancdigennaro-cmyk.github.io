@@ -70,9 +70,14 @@
       "didascalia": "Procida, Tramonto alla Chiaiolella "
     },
     {
-      "pagine": false,
+      "pagine": true,
       "immagine": "/materiali/img_6757.jpeg",
       "didascalia": "Napoli, Quartiere Sanità "
+    },
+    {
+      "pagine": true,
+      "immagine": "/materiali/img_6993.jpeg",
+      "didascalia": "Isernia, Disegno di Mattia"
     }
   ]
 }
