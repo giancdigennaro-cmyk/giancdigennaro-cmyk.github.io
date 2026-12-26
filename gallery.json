@@ -93,6 +93,11 @@
       "pagine": true,
       "immagine": "/materiali/img_8903.jpeg",
       "didascalia": "New York, Notturno"
+    },
+    {
+      "pagine": false,
+      "immagine": "/materiali/6f404d4d-6f6e-4c69-9518-de8fc9951cec.jpeg",
+      "didascalia": "Isernia, Fëdor"
     }
   ]
 }
