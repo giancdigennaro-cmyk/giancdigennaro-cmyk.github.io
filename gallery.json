@@ -78,6 +78,11 @@
       "pagine": true,
       "immagine": "/materiali/img_6993.jpeg",
       "didascalia": "Isernia, Disegno di Mattia"
+    },
+    {
+      "pagine": false,
+      "immagine": "/materiali/img_6803.jpeg",
+      "didascalia": "Tortoreto lido, Spiaggia"
     }
   ]
 }
