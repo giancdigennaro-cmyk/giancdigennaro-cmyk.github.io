@@ -85,9 +85,14 @@
       "didascalia": "Tortoreto lido, Spiaggia"
     },
     {
-      "pagine": false,
+      "pagine": true,
       "immagine": "/materiali/img_6636.jpeg",
       "didascalia": "Cavalli, Minorca"
+    },
+    {
+      "pagine": true,
+      "immagine": "/materiali/img_8903.jpeg",
+      "didascalia": "New York, Notturno"
     }
   ]
 }
