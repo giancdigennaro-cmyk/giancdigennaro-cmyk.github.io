@@ -128,6 +128,9 @@
       "pagine": true,
       "immagine": "/materiali/img_8723.jpeg",
       "didascalia": "Bled, Lago"
+    },
+    {
+      "pagine": false
     }
   ]
 }
