@@ -130,7 +130,9 @@
       "didascalia": "Bled, Lago"
     },
     {
-      "pagine": false
+      "pagine": true,
+      "immagine": "/materiali/img_8707.jpeg",
+      "didascalia": "Lubiana, Sotto il castello"
     }
   ]
 }
